@@ -1,0 +1,2 @@
+laws and partitions 48 weighted rows 680
+colorings and boundary checks 14040

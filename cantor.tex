@@ -1,0 +1,2095 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1in,right=1in,top=.94in,bottom=.96in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,microtype}
+\usepackage{tikz}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Continuity in variation and Cantor families of measures},pdfauthor={Yitzchak Shmalo}}
+\definecolor{navy}{HTML}{18334F}
+\definecolor{sea}{HTML}{087872}
+\definecolor{rust}{HTML}{AB4829}
+\definecolor{sky}{HTML}{D9E9F6}
+\definecolor{mist}{HTML}{EDF4F4}
+\definecolor{peach}{HTML}{FBE2D4}
+\definecolor{mint}{HTML}{C6E7E1}
+\pagestyle{myheadings}
+\markright{\normalfont\small\textsc{Yitzchak Shmalo}\hfill Cantor families of measures\enspace\quad}
+\setlength\parskip{1.9pt}
+\setlength\parindent{1.1em}
+\setlength\emergencystretch{2em}
+\setlength\abovedisplayskip{7pt}
+\setlength\belowdisplayskip{7pt}
+\linespread{1.025}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\qzero}{q_0}
+\newcommand{\qone}{q_1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\linksec}[1]{\hyperref[#1]{Section~\ref*{#1}}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\newsec}[1]{\clearpage\section{#1}}
+\newcommand{\subpage}[1]{\clearpage\subsection{#1}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\BB}{\mathcal{B}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\II}{\mathcal{I}}
+\newcommand{\vv}{d_{\mathrm{TV}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\weak}{\longrightarrow}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\img}[1]{\vspace{4pt}\par\noindent{\small #1}\par}
+\newcommand{\bfit}[1]{\textcolor{navy}{\textbf{#1}}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Continuity in variation and\\[2pt] Cantor families of measures\par}
+\medskip
+{\large Yitzchak Shmalo\par}
+\smallskip
+{\small The Hebrew University of Jerusalem \quad$\cdot$\quad December 2026\par}
+{\small\itshape AI-assisted research preprint pending human review\par}
+\end{center}
+
+\begin{abstract}
+Matheron and Zelen\'y asked whether continuity in total variation
+suffices in their theorem on hereditary families of compact sets.
+We prove that it does. Given a reduction to $c_0$ with weakly
+continuous coordinates, it suffices to assume norm continuity at
+the points outside the class being reduced. Regularizing the
+coordinate moduli gives weakly upper semicontinuous Lipschitz
+tests. On $\sigma$-compact spaces we can keep weak continuity.
+We use these tests to construct a Cantor family of diffuse measures
+with disjoint supports. Even for a nonconvex class, every mixture of
+the family belongs to the class. All distinct tuples in the union of
+the supports can satisfy prescribed residual relations, and every
+relatively open part of each support can realize prescribed finite
+configurations at all sufficiently late indices. An application gives
+simultaneous Fourier decay for products with independently chosen
+factors and nearly maximal covering counts in every fiber. A second
+construction gives one embedding for prescribed joint laws under
+a covering condition on their finite projections. In particular,
+for every list of distinct translations of a Haar point in an
+infinite metrizable profinite group, the embedded tuple has
+Fourier decay.
+\end{abstract}
+
+\section{The continuity question}\label{sec:intro}
+Let $X$ be a nonempty Polish space. Write $\PP(X)$ for the Borel
+probability measures with their weak topology, and $\KK(X)$ for
+the nonempty compact subsets with the Vietoris topology. We use
+\[
+ \vv(\mu,\nu)=\sup_{A\text{ Borel}}|\mu(A)-\nu(A)|
+              =\tfrac12\|\mu-\nu\|_{\mathrm{var}}.
+\]
+A family of probabilities is hereditary if it contains every
+probability absolutely continuous with respect to one of its
+members. For compact sets, heredity means closure under passage
+to nonempty compact subsets.
+
+In \cite[Theorem~4.1]{MZ}, Matheron and Zelen\'y consider
+a hereditary class $\BB\subset\PP(X)$ given by
+\begin{equation}\label{eq:reduction}
+ \BB=\{\mu:\Phi_j(\mu)\to0\},\qquad
+ \Phi=(\Phi_j)_{j\ge1}:\PP(X)\longrightarrow B_{\ell^\infty}.
+\end{equation}
+The coordinates are weakly continuous. Equivalently, the map into
+the closed unit ball is weak-to-weak-star continuous, since on this
+ball the weak-star topology is the product topology.
+Their definition of \emph{nicely} $\boldsymbol{\Pi}^0_3$ also asks
+that $\Phi$ be Lipschitz from variation to the supremum norm.
+They observe that uniform continuity there suffices. Remark~(4)
+on p.~110 asks about ordinary continuity.
+
+\clearpage
+\begin{theorem}\label{th:mz}
+Suppose that $\BB$ is hereditary, contains a diffuse probability of
+full support on $X$, and has a representation \eqref{eq:reduction}
+with weakly continuous coordinates. Assume that $\Phi$ is continuous
+from variation to the supremum norm at each $\mu\notin\BB$.
+Let $\II\subset\KK(X)$ be hereditary and nonmeager, with the
+property of Baire. There exist a Cantor set $K\subset X$ and a
+diffuse $\mu\in\BB$ with $\supp\mu=K$ such that every nonempty
+finite subset of $K$ belongs to $\II$.
+\end{theorem}
+
+In particular, the hypotheses on $\II$ hold for the nonmeager
+hereditary coanalytic families in the original question. One can
+include the empty compact set throughout if membership for the
+empty set is understood by convention. We work with nonempty
+compacta to avoid creating an isolated point in the hyperspace.
+
+\head{Two difficulties}
+During a construction the current probability is replaced by one
+that is weakly close and at small variation distance. The required
+weak tolerance can be prescribed anew at every step. The variation
+cost is controlled by the mass of the parts currently being altered.
+With only pointwise continuity, the norm tolerance at each new
+probability may shrink faster than those masses. The first step of
+our proof replaces the coordinate moduli by tests having a common
+Lipschitz constant. On noncompact spaces they can lose weak
+continuity. A one-sided bound on each finite band suffices.
+On $\sigma$-compact spaces Proposition~\ref{prop:exhaust} gives a
+different reduction that retains weak continuity.
+
+The second difficulty is to select a family while retaining every
+mixture. Membership of the individual measures gives no such
+conclusion without a convexity assumption. We protect the whole
+finite simplex at each step. We separate the supports of two copies
+a little at a time, so their distance in variation from their
+respective predecessors stays small. The two final copies can be
+mutually singular.
+
+\head{Reading the results}
+The family is constructed in Appendices~\ref{sec:band}--\ref{sec:witness}.
+Theorem~\ref{th:mz} follows by the localization in Appendix~\ref{sec:category}
+and the test in Appendix~\ref{sec:env}. Sections~\ref{sec:digits}
+and~\ref{sec:phase} treat digit laws and Fourier decay.
+Section~\ref{sec:joints} prescribes the joint laws in advance.
+A notation table opens the appendices.
+
+\head{Relation to earlier results}
+The proof develops the small-mass modifications of \cite[\S4]{MZ}.
+See also \cite[Theorem~5.13]{Survey}. Ban\'a\v{s}
+\cite{Banas} obtains a dense hereditary $G_\delta$ subfamily of
+a comeager hereditary family of compact sets. That result concerns
+a separate question about hyperspaces. Our proof needs residual
+sets of tuples only. We give the category argument to make the
+assumptions on $\II$ explicit.
+
+\newsec{Selecting a family and all its mixtures}\label{sec:selection}
+
+Fix a diffuse full-support law $\lambda$ on $X$. In particular $X$
+has no isolated points. Write $\lambda_U$ for its conditional
+probability on a nonempty open set $U$, and let $\mathcal A$ consist
+of finite mixtures of these conditional laws. Let $\CC=\{0,1\}^{\N}$.
+
+\head{Conditions on tuples}
+For each $k\ge1$ let $R_k$ be comeager in $X^k$. We will require
+every ordered tuple of $k$ pairwise distinct points to lie in $R_k$.
+Fix dense open $G_{k,i}\subset X^k$ with
+$\bigcap_i G_{k,i}\subset R_k$.
+
+\head{Conditions given by finite witnesses}
+For each $a,n\ge1$ fix an open subset
+$W_{a,n}\subset\bigsqcup_{m\ge1} X^m$, using the disjoint union
+topology. A set $E$ realizes $W_{a,n}$ if some finite tuple of
+points of $E$ lies in $W_{a,n}$. Assume
+\begin{equation}\label{eq:loc}
+\begin{gathered}
+ \text{for each nonempty open }U\subset X\text{ and each }a,\\
+ U\text{ realizes }W_{a,n}\text{ for every sufficiently large }n .
+\end{gathered}
+\end{equation}
+Arity may grow without bound. For instance a witness can consist
+of $m_n$ mutually $r_n$-separated points, with strict inequalities.
+
+\begin{theorem}\label{th:family}
+Let $\mathcal A\subset\BB\subset\PP(X)$ and
+$\BB=\{\mu:\psi_j(\mu)\to0\}$, where the functions
+$\psi_j:\PP(X)\to[0,1]$ are weakly upper semicontinuous and
+uniformly equicontinuous for variation. Given the conditions above
+and a nonempty weakly open $\mathcal V\subset\PP(X)$, there are
+a Cantor set $K\subset X$, a continuous surjection
+$\pi:K\to\CC$, and weakly continuous $t\mapsto\mu_t$ such that
+\begin{enumerate}
+\item All pairwise distinct tuples in $K$ satisfy the specified relations.
+\item Each $\mu_t$ is diffuse with support exactly $K_t=\pi^{-1}(t)$.
+Each fiber is a Cantor set.
+\item For each open $U\subset X$, each $a$, and each compact
+$H\subset\{t:U\cap K_t\ne\varnothing\}$, the set $U\cap K_t$
+realizes $W_{a,n}$ for all sufficiently large $n$, uniformly for
+$t\in H$.
+\item For every $\sigma\in\PP(\CC)$,
+\[
+           T\sigma=\int_\CC\mu_t\,d\sigma(t)\in\BB\cap\mathcal V .
+\]
+Moreover $\sup_\sigma\psi_j(T\sigma)\to0$, and $T$ is an affine
+weak embedding and a variation isometry.
+\end{enumerate}
+\end{theorem}
+
+\subpage{Why it is useful to keep all mixtures}
+The map $\pi$ recovers the mixing law by $\pi_*T\sigma=\sigma$.
+Consequently $T\pi_*$ is an affine continuous projection of
+$\PP(K)$ onto the constructed simplex. If $\BB$ is hereditary,
+it also contains every mixture with a measurable family of
+conditional laws $\nu_t\ll\mu_t$ for $\sigma$-almost every $t$.
+Indeed a $T\sigma$-null Borel set is $\mu_t$-null for almost every $t$.
+This consequence uses heredity only after constructing the simplex.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\lab in {0/00,2.46/01,6.2/10,8.66/11}{
+ \fill[sky] (\x-.82,0) rectangle (\x+.82,.5);
+ \foreach \a in {-.64,-.27,.27,.64}
+    \fill[navy] (\x+\a,0.06) rectangle (\x+\a+.08,.44);
+ \node[below] at (\x,0) {$\lab$};}
+\foreach \x/\lab in {1.23/0,7.43/1}{
+  \draw[sea,thick] (\x-1.23,.55)--(\x,1.45)--(\x+1.23,.55);
+  \fill[mint] (\x-.7,1.5) rectangle (\x+.7,2);
+  \node at (\x,1.75) {$\lab$};
+  \draw[sea,thick] (\x,2.06)--(4.33,2.94);}
+\fill[navy] (3.6,2.99) rectangle (5.06,3.5);
+\node[white] at (4.33,3.245) {$\varnothing$};
+\node[anchor=west,rust] at (9.68,.25) {$t|2$};
+\node[anchor=west,rust] at (9.68,1.75) {$t|1$};
+\node[anchor=west,rust] at (9.68,3.245) {$t|0$};
+\end{tikzpicture}
+\end{center}
+\img{\textbf{Figure 1.} The binary tree indexes probability laws.
+The short bars in each box stand for spatial cells of a single law.
+Each law passes \emph{all} its mass separately to either child.
+Only the final mixture assigns weights to the two choices.}
+
+\head{How a requirement is preserved}
+A witness at a single index needs only finitely many open sets
+that must keep meeting the support. A tuple condition needs
+products of entire cells to remain in a dense open set. To
+separate the two operations we keep one small part for witnesses
+and choose other small parts for the tuples. The next starting
+index for the witnesses is chosen while the current part is still
+free. This allows consecutive intervals to meet without a gap.
+
+\head{Two quantifiers}
+For every fixed $t$ the local witness conclusion holds in any
+relatively open part of $K_t$. Uniformity in $t$ concerns a
+\emph{fixed} open set in $X$ and a compact set of parameters
+whose fibers meet it. No bound is imposed on how rapidly the
+threshold can increase as the open set shrinks.
+
+The proof of Theorem~\ref{th:family} starts with a single law
+and allows a succession of duplications. Appendix~\ref{sec:band}
+explains why protecting a finite band of tests at each move
+is sufficient.
+
+\newsec{Digit laws and local covering numbers}\label{sec:digits}
+
+Fix integers $q\ge2,d\ge1$. Let $A=\{0,\ldots,q-1\}^d$,
+$Q=q^d$, and $\Omega=A^{\N}$. Its product of uniform laws is
+$\lambda$. We use $[u]$ for a cylinder and
+\[
+     \rho(x)=\sum_{i=1}^{\infty}q^{-i}x_i\in[0,1]^d .
+\]
+For a probability $\nu$ on $\Omega$ set
+\begin{equation}\label{eq:digit}
+ D_j(\nu)=\frac12\sum_{u\in A^{j-1}}\sum_{a\in A}
+           \left|\nu[ua]-\frac{\nu[u]}Q\right|.
+\end{equation}
+This is the expected variation distance of the next-symbol law
+from the uniform law given the full preceding prefix. It is
+weakly continuous by clopenness and $2$-Lipschitz for variation,
+by the triangle inequality applied to the two prefix marginals.
+
+
+For $E$ in the cube let $N(E,s)$ be the least number of closed
+balls of radius $s$ covering it. Fix any positive sequence
+$w_n\to\infty$.
+
+\begin{theorem}\label{th:cube}
+For each $k\ge1$ prescribe a comeager relation $R_k$ on the
+$k$th power of $[0,1]^d$. Fix $q,d,w_n$ as above.
+The construction of Theorem~\ref{th:family} on $\Omega$, followed
+by $\rho$, gives a Cantor set $K$ in the open cube, a continuous
+surjection $\pi:K\to\CC$ and diffuse laws $\mu_t$ supported
+exactly on its fibers. All distinct tuples in $K$ satisfy the
+relations. For every nonempty relatively open part $E$ of a fiber,
+\begin{equation}\label{eq:cover}
+              N(E,q^{-n})\ge q^{dn}/w_n \quad\text{eventually}.
+\end{equation}
+Every coordinate of every point of $K$ has a unique base-$q$
+expansion. The digit laws of all mixtures satisfy
+$\sup_{\sigma}D_j(T\sigma)\to0$, where we identify $T\sigma$ with
+its uniquely coded lift.
+\end{theorem}
+
+
+\begin{center}
+\begin{tikzpicture}[x=.69cm,y=.69cm,font=\small]
+ \foreach \r in {0,6.65}{
+  \begin{scope}[shift={(\r,0)}]
+   \foreach \s in {0,...,5} \draw[navy!28] (\s,0)--(\s,4);
+   \foreach \s in {0,...,4} \draw[navy!28] (0,\s)--(5,\s);
+  \end{scope}}
+ \foreach \x in {1.07,3.87}
+  \foreach \y in {.68,3.32}{
+   \fill[sea] (\x,\y) circle (2pt);}
+ \draw[sea,thick,<->] (1.11,2)--(3.83,2);
+ \node[above,sea] at (2.47,2.05) {$>2s$};
+ \draw[navy,dashed] (8.17,.81) rectangle (10.17,2.81);
+ \filldraw[fill=peach,draw=rust,thick,fill opacity=.65] (9.17,1.81) circle (1);
+ \draw[rust] (9.17,1.81)--(10.17,1.81);
+ \node[above,rust] at (9.67,1.81) {$s$};
+\end{tikzpicture}
+\end{center}
+\img{\textbf{Figure 2.} The grid spacing is $s=q^{-n}$. On
+the left each radius-$s$ ball covers at most one marked point.
+On the right the projection of a radius-$s$ ball meets at most
+four closed grid intervals per coordinate, including endpoint
+contacts. These are the two counting arguments used below.}
+
+Taking $w_n=n$ shows that every nonempty relatively open part
+of every fiber can have lower and upper box dimension $d$.
+Indeed successive radii differ by the bounded factor $q$.
+One can include this choice alongside an arbitrary $w_n$.
+Uniformity over compact sets of parameters for intersections
+with one fixed open set is inherited from Theorem~\ref{th:family}.
+
+The proof is in Appendix~\ref{sec:cubeproof}.
+
+\newsec{Oscillatory integrals on products}\label{sec:phase}
+
+Write $e(s)=\exp(2\pi i s)$ and $\mathcal M=T(\PP(\CC))$
+for a simplex as in Theorem~\ref{th:cube}. We allow the factors
+in the next statement to be chosen independently. For $l\ge1$ put
+\[
+ \mathcal M_l=\{\mu_1\otimes\cdots\otimes\mu_l:
+                              \mu_i\in\mathcal M\}.
+\]
+This is weakly compact. We use $D=dl$ for the ambient dimension.
+
+\begin{theorem}\label{th:fourier}
+Let $F$ be real and $C^1$ on a neighborhood of $K^l$, and let $a$
+be continuous on $K^l$. Then
+\begin{equation}\label{eq:crit}
+ \limsup_{|t|\to\infty}\ \sup_{\nu\in\mathcal M_l}
+ \left|\int a(x)e(tF(x))\,d\nu(x)\right|
+ \le \sup_{\nu\in\mathcal M_l}
+           \int_{\{\nabla F=0\}} |a|\,d\nu .
+\end{equation}
+For a fixed product law $\nu$ one may take just this law on
+both sides and allow $a\in L^1(\nu)$.
+\end{theorem}
+
+For nonzero linear phases the critical set is empty. The proof
+is uniform over linear phases with unit gradient, since the
+linearization error vanishes and one coordinate has modulus at
+least $1/\sqrt D$. In particular
+\[
+ \lim_{R\to\infty}\sup_{\mu\in\mathcal M}
+          \sup_{|\xi|\ge R}\left|\int e(\xi\cdot x)\,d\mu(x)\right|=0 .
+\]
+A finite measure whose Fourier transform tends to zero at infinity
+is called a Rajchman measure. For a fixed $\nu$,
+Theorem~\ref{th:fourier} makes $F_*(a\nu)$ Rajchman whenever the
+critical set has zero $|a|\nu$-mass.
+
+\begin{proposition}\label{prop:rate}
+For every positive sequence $\eta_n\to0$ and $q\ge2$, there is a
+dense $G_\delta$ set $E\subset(0,1)$, avoiding ambiguous expansions,
+with both properties below.
+\begin{enumerate}
+\item Every probability on the digit space with $D_j=O(\eta_j)$
+assigns mass zero to $\rho^{-1}(E)$.
+\item Every probability $\mu$ on $[0,1]$ with
+$|\widehat\mu(k)|=O(\eta_{|k|})$ for integer $k\ne0$ has $\mu(E)=0$.
+\end{enumerate}
+\end{proposition}
+The argument uses replacement of a block of digits around the
+frequency scale. Appendix~\ref{sec:block} gives the two proofs.
+
+\subpage{Sharing a parameter}\label{sec:mixjoin}
+
+There are singular joint laws that still benefit from the
+uniformity in Theorem~\ref{th:fourier}. Take a probability
+$\theta$ on $\CC^l$ and put
+\[
+       \Lambda_\theta
+        =\int \mu_{t_1}\otimes\cdots\otimes\mu_{t_l}
+                      \,d\theta(t_1,\ldots,t_l).
+\]
+The marginal at coordinate $i$ is $T\theta_i$, where $\theta_i$
+is the corresponding marginal of $\theta$. The map
+$\theta\mapsto\Lambda_\theta$ is a weak embedding and an isometry
+for variation, with left inverse $(\pi^{\times l})_*$. These
+assertions follow just as for $T$.
+
+Taking averages of the integrals in \eqref{eq:crit} shows that
+the same uniform upper bound holds over all $\Lambda_\theta$.
+In fact the supremum on the left at each $t$ is unchanged, since
+every product of mixed laws is of the displayed form, and every
+integrand in the mixture is already a product of fiber laws.
+
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.8cm,font=\small]
+\foreach \x/\txt in {0/{independent parameters},7/{the same parameter}}{
+ \foreach \i in {0,...,3}{
+  \foreach \j in {0,...,3}{
+   \fill[mist] (\x+\i,\j) rectangle (\x+\i+.94,\j+.94);
+   \ifnum\x=0
+    \fill[sea] (\x+\i+.47,\j+.47) circle (3pt);
+   \else
+    \ifnum\i=\j \fill[sea] (\x+\i+.47,\j+.47) circle (6pt);\fi
+   \fi}}
+ \node[below] at (\x+1.97,-.1) {\txt};}
+\end{tikzpicture}
+\end{center}
+\img{\textbf{Figure 3.} Two uniform binary parameters at depth
+two. Each occupied pair has mass $1/16$ on the left and $1/4$
+on the right. On the right, points sampled within a fixed fiber
+remain conditionally independent.}
+
+For $l=2$ and a diffuse $\sigma$, take $\theta$ to be the law of
+$(t,t)$ for $t$ of law $\sigma$. The set $\pi(x)=\pi(y)$ has
+$\Lambda_\theta$-mass one and $(T\sigma)^{\otimes2}$-mass zero.
+The diagonal $x=y$ still has $\Lambda_\theta$-mass zero, by
+diffuseness within each fiber. In particular this gives a
+singular coupling with identical marginals and Fourier decay in
+all directions. Theorem~\ref{th:embedding} also allows
+dependence already prescribed on a Cantor domain.
+
+\newsec{Algebraic combinations with zero Hausdorff dimension}
+\label{sec:field}
+
+We give a one-dimensional application. A Liouville number is an
+irrational real $x$ for which, for every $s\ge1$, there are
+arbitrarily large integers $b$ and integers $a$ with
+$|x-a/b|<b^{-s}$. Write $\mathcal L$ for this set. It is a dense
+$G_\delta$. Indeed the unions of the indicated open intervals
+over $b\ge m$ are dense for every $m,s$, and we may delete the
+rationals. On any bounded interval there are $O(b)$ relevant
+numerators at denominator $b$. For every $u>0$, choosing $su>2$
+makes $\sum_b O(b)b^{-su}$ finite. Taking tails gives
+$\dim_{\mathrm H}\mathcal L=0$.
+
+Rudin \cite{Rudin} constructed an independent perfect set carrying
+a Rajchman measure. Bluhm \cite{Bluhm} constructed a Rajchman
+measure carried by the Liouville numbers. We use residual relations
+of every finite arity, in the spirit of Mycielski \cite{Mycielski},
+to impose conditions on a field while keeping all the uniform
+estimates of the preceding sections.
+
+\begin{corollary}\label{cor:field}
+In Theorem~\ref{th:cube} with $d=1$ one can additionally arrange
+that $K$ is algebraically independent over $\mathbb Q$, and its
+relative algebraic closure
+\[
+              E=\{y\in\R:y\text{ is algebraic over }\mathbb Q(K)\}
+\]
+is a real closed field with
+$E\subset(\overline{\mathbb Q}\cap\R)\cup\mathcal L$.
+In particular $\dim_{\mathrm H} E=0$.
+
+For every nonconstant rational function $P$ with real algebraic
+coefficients in $l$ variables and every continuous $a$ on $K^l$,
+\[
+  \lim_{|t|\to\infty}\sup_{\nu\in\mathcal M_l}
+       \left|\int a(x)e(tP(x))\,d\nu(x)\right|=0 .
+\]
+One may assign arbitrary Borel values on the pole set.
+For each fixed product the conclusion holds for $a\in L^1(\nu)$.
+The pushforward probabilities give full mass to $\mathcal L$.
+\end{corollary}
+
+By including $w_n=n$, every nonempty relatively open part of
+each fiber can still have lower box dimension one. Thus the
+dimension-zero conclusion also holds for sets whose local covering
+numbers are large at every sufficiently fine scale.
+
+
+The proof in Appendix~\ref{sec:algebraicproof} applies the tuple
+conditions also to local real algebraic branches.
+
+\newsec{A single embedding for prescribed joint laws}\label{sec:joints}
+
+There is another way to obtain cancellation in the presence of
+dependence. Instead of choosing the measures, one can prescribe
+countably many laws on a Cantor space and choose the coordinates
+in which to view them. We give a direct construction for the digit
+tests. Write $g^{\times k}$ for the coordinatewise action of a map
+on $k$-tuples.
+
+\begin{theorem}\label{th:embedding}
+Let $Z$ be a Cantor space equipped with a compatible metric. For each $i\ge1$ let $\alpha_i$ be a
+probability on $Z^{k_i}$ with diffuse coordinate marginals,
+giving full mass to tuples of distinct points. Fix $q,d,w_n$ and
+the relations of Theorem~\ref{th:cube}. There is a single embedding
+$g:Z\to(0,1)^d$ whose image satisfies the relations on distinct
+tuples, has unique base-$q$ codings and satisfies \eqref{eq:cover}
+in every nonempty relatively open part. For each $i$ the law
+\[
+                     \nu_i=(g^{\times k_i})_*\alpha_i
+\]
+has $D_j(\nu_i)\to0$, using one symbol of $dk_i$ digits at each
+position. It satisfies the fixed-law conclusion of
+Theorem~\ref{th:fourier}. Both conclusions extend to every law
+absolutely continuous with respect to $\nu_i$.
+\end{theorem}
+
+\head{An application to dynamics}
+Let $S$ be a homeomorphism of $Z$ preserving a diffuse probability
+$\alpha$ and suppose $\alpha\{S^nz=z\}=0$ for each $n\ge1$.
+Prescribe the joint distributions of
+$(S^{n_1}z,\ldots,S^{n_k}z)$ for all finite lists of distinct
+integers, with $z$ of law $\alpha$. There are countably many such
+lists and they satisfy the hypotheses. Thus in the new coordinates
+every finite observation at distinct times has a Rajchman
+distribution, including for the pair of times $0,1$. For this pair
+the law is carried by the graph of $gSg^{-1}$, which has measure
+zero for the product of its marginals by Fubini's theorem.
+
+This applies even to addition by one on the binary odometer, with
+the uniform product law. The low digits form a uniform residue
+modulo every power of two, and no positive integer is divisible by
+all those powers. These facts give invariance and absence of
+periodic points. The conclusion concerns Fourier decay for each
+fixed list of times. It makes no assertion about mixing as the
+time gaps increase. The proof is in Appendix~\ref{sec:colour}.
+
+\subpage{Uniformity for families of joint laws}\label{sec:entropy}
+
+One embedding also works for certain uncountable families. The
+condition below measures how many different joint laws can be
+distinguished by looking at a finite partition.
+
+Let $\mathcal D_n$ be refining finite clopen partitions of $Z$
+with mesh tending to zero. For a nonempty weakly compact family
+$\mathcal F\subset\PP(Z^k)$, let $p_n(\mathcal F)$ be the largest
+mass of any one atom of $\mathcal D_n$ under any coordinate
+marginal in the family. Record the atom of each coordinate of
+a tuple. Write $H_n(\mathcal F,u)$ for the least number of
+resulting laws on $\mathcal D_n^k$ needed to form a variation
+$u$-net of all such laws, with centers from the family.
+
+\begin{theorem}\label{th:uniform}
+Suppose we have countably many such families $\mathcal F_i$,
+possibly with different arities, on the same partitions. Assume
+that every law has diffuse marginals and gives full mass to
+distinct tuples. Suppose for each $i$ and each $u>0$ that
+\begin{equation}\label{eq:entropy}
+       p_n(\mathcal F_i)\log H_n(\mathcal F_i,u)\longrightarrow0 .
+\end{equation}
+One embedding as in Theorem~\ref{th:embedding} gives
+\[
+     \sup_{\alpha\in\mathcal F_i}
+      D_j\big((g^{\times k_i})_*\alpha\big)\longrightarrow0
+                 \qquad\text{for every }i.
+\]
+In particular \eqref{eq:crit} holds with the family of these
+image laws in place of $\mathcal M_l$, for each fixed $i$.
+The same uniform conclusions hold for all mixtures within each
+family.
+\end{theorem}
+
+A singleton has $H_n=1$. Thus this theorem includes the preceding
+one, apart from the individual absolute continuity assertion,
+which follows from the hereditary property of the digit test.
+The proof in Appendix~\ref{sec:uniformproof} uses concentration
+of the finite coloring estimates. The factor in front of the
+logarithm appears because changing the color of a single atom can
+affect only tuples meeting that atom.
+
+\head{A family for which uniformity fails}
+Take $q=2$, $d=1$, and a diffuse law $\beta$ on $Z$. The family
+$\{\alpha\in\PP(Z):\alpha\le 4\beta\}$ is weakly compact, by
+testing domination against nonnegative continuous functions.
+For any binary coding and any digit, condition $\beta$ on the
+more frequent symbol. This law belongs to the family and its
+discrepancy at that position is $1/2$. Even uniform Fourier decay
+alone is impossible. At any frequency one of four quarter arcs
+contains at least a quarter of the mass of the complex phase.
+Conditioning there gives a mean of modulus at least $1/\sqrt2$.
+The law used here can vary with the frequency.
+
+\subpage{Translations of a profinite group}\label{sec:profinite}
+
+Let $G$ be an infinite compact group given as an inverse limit of
+a sequence of finite quotient groups $G_n$ with surjective maps.
+Write $b_n=|G_n|$ and $\tau_n:G\to G_n$. Then $b_n\to\infty$.
+The inverse images of points are a clopen basis and no point
+is isolated. In particular $G$ is a Cantor space. Let $z$ have
+Haar probability, which projects to the uniform law on each
+quotient by translation invariance.
+
+\begin{corollary}\label{cor:shifts}
+There is an embedding $g:G\to(0,1)^d$ with the relations and
+covering conclusion of Theorem~\ref{th:embedding} such that for
+every $k$ and every list of distinct $a_1,\ldots,a_k\in G$,
+\[
+                \big(g(za_1),\ldots,g(za_k)\big)
+\]
+has a Rajchman law. For each fixed $k,m$, the decay is uniform
+over lists whose images under $\tau_m$ are pairwise distinct.
+The same uniformity holds for the digit discrepancies.
+\end{corollary}
+
+For the binary odometer this includes translation by arbitrary
+$2$-adic integers, with uniformity for shifts separated modulo
+a fixed power of two. For pairs $(1,a)$ in multiplicative
+notation the distributions are supported on disjoint graphs as
+$a$ varies, so they can be very far apart in variation.
+
+\head{Why separation matters}
+Uniform Fourier decay over all distinct pairs is impossible for any
+continuous $g$. Let $a$ tend to the identity through nonidentity
+elements. For each fixed vector $\xi$ the expectation of
+\[
+              e\big(\xi\cdot(g(z)-g(za))\big)
+\]
+tends to one. Its supremum in modulus over such $a$ is therefore
+one even for arbitrarily large $|\xi|$. Likewise, for a fixed
+digit $j$ the two coded prefixes through $j$ agree for all $z$
+when $a$ is sufficiently close to the identity. Here the coding
+is continuous because we exclude ambiguous expansions. The
+diagonal symbol event then gives joint discrepancy at least
+$1-1/Q$.
+
+The proof of the corollary counts laws on a finite quotient.
+It is given in Appendix~\ref{sec:uniformproof}. The finite
+experiment in Section~\ref{sec:shifttest} compares the worst
+shift for different binary colorings.
+
+\newsec{Finite checks and the number of rounds}\label{sec:finite}
+
+Five short programs accompany the paper. All comparisons use
+integers. The programs check finite instances of the operations
+in the proof. The compactness and limit arguments are independent
+of them.
+
+\head{Variation}
+On the grid of $m$ equal particles in $d$ bins, variation in
+particle units equals the number of single-particle moves required
+to pass from one vector to another. Indeed each move corrects at
+most one unit of the total positive excess, and moving one excess
+unit to a deficient bin corrects exactly one.
+The program \texttt{envelope.py} computes the envelope by propagating
+costs along these edges and compares it with direct minimization.
+For the smaller masses it also enumerates all retained submeasures
+and refills. The six $(d,m)$ pairs are
+$(2,8),(3,5),(3,8),(4,4),(4,7),(5,5)$, with nine cost functions
+each. A second test compares mixtures of eight children with
+mixtures of four parents for weights of denominator at most eight.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Comparison & Number checked\\
+\midrule
+Direct envelope values & 3,204\\
+Refills of the common part, minimum costs & 1,638\\
+Ordered pairs for the Lipschitz bound & 306,432\\
+Mixtures with a predecessor & 12,869\\
+\midrule
+Single-law replacements of a digit block & 720\\
+Two-factor replacements of a digit block & 86,400\\
+Convexity and continuity comparisons for digits & 43,200\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Digits}
+The program \texttt{blocks.py} uses every distribution of three
+equal particles on the eight binary words of length three.
+This gives 120 laws. For every contiguous nonempty block it checks
+the replacement inequality for each law and for every ordered
+pair of laws as independent factors. It also tests convexity for
+a mixture with weights $1/3,2/3$ and the variation bound on
+$D_j$ for each digit. The finite product comparison includes
+inputs concentrated on one word.
+
+\head{Joint laws}
+The program \texttt{colouring.py} checks Lemma~\ref{lem:colour}
+for 48 choices of joint law, alphabet and reserved set, with
+680 weighted rows and 14,040 colorings in total. It sums squared
+errors over all colorings and compares the sum with the bound
+from intersections of coordinate cells.
+
+\subpage{An estimate for the selection schedule}
+
+When $p$ parents have $s$ zones each and only tuples of size at
+most $k\le p$ are imposed, the number of prescriptions of
+size exactly $k$ is $B=\binom pk s^k$. A uniform random assignment
+covers any particular prescription with probability $s^{-k}$.
+For $l$ independent assignments the expected number missed is
+at most $B\exp(-l/s^k)$. Thus
+\[
+                    \lfloor s^k\log B\rfloor+1
+\]
+assignments suffice. Coverage of smaller prescriptions follows by
+extension. If an initial assignment must avoid some designated
+zones, put a suitable assignment first, adding at most one round.
+Repeats are harmless. Each transition still leaves at most three
+excluded zones per parent.
+
+The program \texttt{schedules.py} checks all triples of a selected,
+reserved and next selected index with the first two distinct,
+for three through nine zones. It finds 1,730 admissible choices of
+the triple with a free zone. The six failures all use three zones
+and three distinct indices. These are obstructions to this
+particular rule. It also simulates 4,944 rounds on five lists
+of zone counts, for generations one through three. The checks
+include the passage to an unchanged cell at the end of a generation.
+The simulated thresholds test that service intervals leave no gaps.
+
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.72cm,font=\small]
+ \foreach \j in {0,...,5}{
+  \draw[gray!28] (2*\j,0)--(2*\j,2.68);
+  \node[below] at (2*\j,-.02) {$10^{\j}$};}
+ \fill[sky] (0,1.63) rectangle (9.633,2.38);
+ \fill[sea] (0,.38) rectangle (4.813,.98);
+ \node[anchor=west] at (.15,2.01) {full product};
+ \node[white,anchor=west] at (.15,.68) {selected rows};
+ \node[anchor=west] at (9.66,2.01) {65,536};
+ \node[anchor=west] at (4.87,.68) {255};
+\end{tikzpicture}
+\end{center}
+\img{\textbf{Figure 4.} Assignment counts on a logarithmic scale
+for eight parents with four zones and tuple size three.
+The smaller list covers every one of the $56\cdot64$ prescriptions.
+The program constructs each row by extending an uncovered
+prescription, maximizing newly covered entries as it fills
+successive positions. The count is an upper bound.}
+
+\subpage{A finite calculation for translation graphs}\label{sec:shifttest}
+
+Let $x$ be uniform on $\Z/N\Z$. For a binary coloring $c$, a
+divisor $r$ of $N$, and a nonzero shift $t$, consider the law of
+\[
+       \big(x\bmod r,\ (x+t)\bmod r,\ c(x),c(x+t)\big).
+\]
+Let $D_t(c,r)$ be the variation distance to the law that keeps
+the two residues and replaces the colors by independent fair bits.
+The peak is $\max_{t\ne0}D_t(c,r)$. The second residue is
+determined by the first and $t$. Thus if $C_{buv}$ counts the
+points with first residue $b$ and colors $u,v$, then
+\[
+        D_t(c,r)=\frac1{8N}\sum_{b,u,v}|4C_{buv}-N/r|.
+\]
+The table gives the minimum peak, the number of colorings attaining
+it and the average of the peak over all $2^N$ colorings.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & $r$ & Minimum & Count & Average\\
+\midrule
+4 & 1 & $1/4$ & 8 & $13/32$\\
+4 & 2 & $1/2$ & 4 & $5/8$\\
+8 & 1 & $1/4$ & 160 & $165/512$\\
+8 & 2 & $3/8$ & 160 & $7/16$\\
+16 & 1 & $1/8$ & 12,928 & $32265/131072$\\
+16 & 2 & $1/8$ & 256 & $1295/4096$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.057cm]
+\foreach \y in {0,10,20,30,40,50}{
+ \draw[navy!18] (-.6,\y)--(10.65,\y);
+ \node[anchor=east,font=\scriptsize] at (-.62,\y){\y\%};
+}
+\foreach \x/\a/\b in {0/19.7266/0.3906,1/9.7656/0.0000,2/48.9258/43.3594,3/5.5664/20.3125,4/12.8418/27.9297,5/1.3672/2.8320,6/1.3885/4.2053,7/0.3418/0.6836,8/0.0732/0.2808,9/0.0000/0.0000,10/0.0031/0.0061}{
+ \def\hA{\a}
+ \def\hB{\b}
+ \fill[navy] (\x-.35,0) rectangle (\x-.025,\hA);
+ \fill[sea] (\x+.025,0) rectangle (\x+.35,\hB);
+ \node[font=\scriptsize,anchor=north] at (\x,-.6){\pgfmathparse{int(\x+2)}\pgfmathresult};
+}
+\fill[navy] (6.2,42) rectangle (6.5,47);
+\node[anchor=west,font=\small] at (6.55,44.5){$r=1$};
+\fill[sea] (8.35,42) rectangle (8.65,47);
+\node[anchor=west,font=\small] at (8.7,44.5){$r=2$};
+\node[font=\small] at (5,-11){Peak in sixteenths};
+\end{tikzpicture}
+\end{center}
+\img{\textbf{Figure 5.} Distribution of the peak for $N=16$.
+Recording parity leaves the best value unchanged, but reduces
+the fraction attaining it from $101/512$ to $1/256$. Very rare
+values are visible only in the accompanying counts.}
+
+The program \texttt{shifts.py} counts by rotating a binary word.
+It checks 1,969,760 coloring and shift pairs over the six rows,
+including 35,930 comparisons with a direct count. For each
+fixed shift it checks the expectation bound in
+Lemma~\ref{lem:colour}, using $4r$ possible joint bins and overlap
+probability $|\{0,t,-t\}|/N$ in the cyclic group.
+
+\clearpage
+\section*{Open problems}
+
+\head{1. Continuous reductions on arbitrary Polish spaces}
+Can Proposition~\ref{prop:exhaust} dispense with $\sigma$-compactness?
+Each law is tight, but the argument uses the same countable
+exhaustion for all laws. On Baire space no countable collection
+of compact sets even covers the points.
+
+\head{2. Control of the original coordinates}
+For a norm-continuous reduction on the entire space and a given
+full-support diffuse $\lambda\in\BB$, can one arrange the tuple
+and witness conclusions while keeping
+$\sup_\sigma\|\Phi(T\sigma)-\Phi(\lambda)\|_\infty$ arbitrarily
+small? The bands control the Lipschitz minorants. These need not
+give a uniform estimate in the reverse direction.
+
+\head{3. Covering and mass}
+What restrictions on a family of residual relations permit a
+prescribed upper mass bound $\mu_t(B(x,s))\le h(s)$ uniformly
+in $x,t$ at all sufficiently fine scales? The witnesses control
+the number of occupied balls and can use arbitrarily small weights.
+The hypothesis must exclude residual sets of zero Hausdorff
+measure for the given gauge.
+
+\head{4. Fourier rates under a fixed relation}
+For the field condition in Corollary~\ref{cor:field}, which
+logarithmic Fourier rates can hold uniformly on the simplex?
+Proposition~\ref{prop:rate} varies the residual set with the
+requested rate. It does not determine the possibilities for this
+one fixed list of algebraic conditions.
+
+\head{5. Uniform laws beyond a counting bound}
+For which weakly compact families of joint laws can one obtain
+uniform digit convergence as in Theorem~\ref{th:uniform}?
+Condition~\eqref{eq:entropy} is sufficient, and the example in
+Section~\ref{sec:entropy} excludes arbitrary compact families.
+The union bound counts each center separately. Can overlap
+between the laws give a finer sufficient condition?
+
+\clearpage
+\appendix
+
+\newsec{Notation and proof order}\label{sec:notation}
+
+The last column gives the section introducing each symbol.
+We use positive integers for $\N$ and count from zero when
+specifying a finite alphabet.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.19\linewidth}p{.61\linewidth}r@{}}
+\toprule
+Symbol & Meaning & Section\\
+\midrule
+$X,\PP(X),\KK(X)$ & Polish space, probabilities, nonempty compact sets
+ & \ref{sec:intro}\\
+$\vv$ & Total variation distance, at most one & \ref{sec:intro}\\
+$\BB,\Phi,\II$ & Measure class, reduction, hereditary compact family
+ & \ref{sec:intro}\\
+$\lambda_U,\mathcal A$ & Conditional law and class of finite mixtures
+ & \ref{sec:selection}\\
+$\CC,R_k$ & Cantor parameter space and tuple relation & \ref{sec:selection}\\
+$W_{a,n}$ & Open finite witness condition & \ref{sec:selection}\\
+$K_t,\mu_t,T$ & Fiber, its law, and the mixing map & \ref{sec:selection}\\
+$A,Q,\Omega$ & Alphabet, size and infinite sequence space & \ref{sec:digits}\\
+$\rho,D_j$ & Digit map and mean conditional discrepancy & \ref{sec:digits}\\
+$N(E,s),w_n$ & Covering count and allowed loss & \ref{sec:digits}\\
+$\mathcal M_l$ & Products of $l$ independently chosen laws & \ref{sec:phase}\\
+$\Lambda_\theta$ & Joint law with a distribution on parameter tuples & \ref{sec:mixjoin}\\
+$\mathcal L$ & Set of Liouville numbers & \ref{sec:field}\\
+$Z,\alpha_i,g$ & Cantor domain, joint laws and common embedding & \ref{sec:joints}\\
+$p_n,H_n$ & Maximal marginal mass and size of a variation net & \ref{sec:entropy}\\
+$L$ & Lipschitz minorant operator in \eqref{eq:env} & \ref{sec:env}\\
+$d_w,S_s,J_s$ & Weak metric, stage simplex and test cutoff & \ref{sec:band}\\
+$\delta_r$ & Upper bound on relative mass of a zone & \ref{sec:rounds}\\
+$N,N'$ & Successive endpoints for finite witness intervals & \ref{sec:witness}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Proof order}
+The selection proof uses the tests in Appendix~\ref{sec:env}
+only when proving Theorem~\ref{th:mz}. Theorem~\ref{th:family}
+itself starts with the upper semicontinuous tests.
+Appendices~\ref{sec:band}--\ref{sec:witness} give the construction.
+Appendix~\ref{sec:category} localizes the hereditary family.
+Appendices~\ref{sec:cubeproof}--\ref{sec:algebraicproof} treat the
+applications to the cube. The proof in Appendix~\ref{sec:colour}
+uses the digit estimates directly and chooses a different
+embedding for the prescribed laws. Appendix~\ref{sec:uniformproof}
+makes the choices uniform over families.
+
+\newsec{A Lipschitz test for convergence}\label{sec:env}
+
+\begin{lemma}\label{lem:env}
+For $f:\PP(X)\to[0,1]$ weakly continuous, put
+\begin{equation}\label{eq:env}
+       Lf(\mu)=\inf_{\nu\in\PP(X)}
+                \{ f(\nu)+\vv(\mu,\nu)\}.
+\end{equation}
+This is the largest $1$-Lipschitz minorant of $f$ for variation.
+It is weakly upper semicontinuous. If $X$ is compact, $Lf$ is
+weakly continuous.
+\end{lemma}
+
+\begin{proof}
+The metric triangle inequality proves the Lipschitz bound.
+Taking $\nu=\mu$ gives the minorant property, and every
+$1$-Lipschitz minorant is bounded by each cost on the right side
+of \eqref{eq:env}.
+
+For $g\in C_b(X)$, $0\le g\le1$, and $\rho\in\PP(X)$ define
+\[
+       \nu_{g,\rho}=g\mu+(1-\mu(g))\rho.
+\]
+We claim
+\begin{equation}\label{eq:overlap}
+       Lf(\mu)=\inf_{g,\rho}\{ f(\nu_{g,\rho})+1-\mu(g)\}.
+\end{equation}
+The two laws $\mu$ and $\nu_{g,\rho}$ dominate $g\mu$.
+Their variation distance is therefore at most $1-\mu(g)$.
+Conversely, given $\nu$, let $\xi$ have density the minimum of
+the two densities of $\mu$ and $\nu$ with respect to $\mu+\nu$.
+Then $1-\xi(X)=\vv(\mu,\nu)=s$. If $s>0$, set
+$\rho=(\nu-\xi)/s$ and approximate $d\xi/d\mu$ in $L^1(\mu)$
+by continuous $g$ with values in $[0,1]$. Such approximations
+follow from regularity by first treating indicator functions.
+Then $1-\mu(g)\to s$ and $\nu_{g,\rho}\to\nu$ in variation.
+If $s=0$, take $g=1$. This proves \eqref{eq:overlap}.
+
+With $g,\rho$ fixed, $\mu\mapsto\nu_{g,\rho}$ is weakly continuous
+by testing against $C_b(X)$. Equation~\eqref{eq:overlap} is thus
+an infimum of weakly continuous functions. Finally, variation is
+jointly weakly lower semicontinuous since it is the supremum of
+$|\mu(g)-\nu(g)|$ over the same continuous $g$. On compact $X$ the
+sublevel sets of the cost in \eqref{eq:env} are compact, and their
+projections are the sublevel sets of $Lf$. This gives the remaining
+semicontinuity.
+\end{proof}
+
+\begin{proposition}\label{prop:reduce}
+Under the coordinate and continuity hypotheses of
+Theorem~\ref{th:mz}, set $\psi_j=L|\Phi_j|$. Then
+\begin{equation}\label{eq:test}
+                \BB=\{\mu:\psi_j(\mu)\to0\}.
+\end{equation}
+On a compact $X$ this gives a Lipschitz reduction with weakly
+continuous coordinates.
+\end{proposition}
+
+\begin{proof}
+One implication follows from $\psi_j\le|\Phi_j|$. If
+$\psi_j(\mu)\to0$, choose $\nu_j$ with
+$|\Phi_j(\nu_j)|+\vv(\nu_j,\mu)\le\psi_j(\mu)+1/j$.
+Were $\mu\notin\BB$, continuity there would give
+$\|\Phi(\nu_j)-\Phi(\mu)\|_\infty\to0$, hence $\Phi_j(\mu)\to0$.
+\end{proof}
+
+\subpage{What the envelope preserves}
+
+\begin{center}
+\begin{tikzpicture}[x=.93cm,y=.39cm,font=\small]
+\foreach \y in {0,2,4,6,8,10}{
+ \draw[gray!22] (0,\y)--(10,\y);
+ \node[anchor=east] at (-.13,\y) {\scriptsize\y};}
+\foreach \x in {0,...,10}
+ \node[below] at (\x,-.15) {\scriptsize\x};
+\draw[navy,->] (0,0)--(10.55,0);
+\draw[navy,->] (0,0)--(0,10.75);
+\draw[rust,line width=1pt] plot coordinates
+ {(0,7)(1,4)(2,8)(3,6)(4,3)(5,5)(6,9)(7,5)(8,4)(9,1)(10,7)};
+\draw[sea,line width=1.5pt] plot coordinates
+ {(0,5)(1,4)(2,5)(4,3)(5.5,4.5)(9,1)(10,2)};
+\foreach \x/\y in {0/7,1/4,2/8,3/6,4/3,5/5,6/9,7/5,8/4,9/1,10/7}
+ \fill[rust] (\x,\y) circle (1.35pt);
+\foreach \x/\y in {0/5,1/4,2/5,3/4,4/3,5/4,6/4,7/3,8/2,9/1,10/2}
+ \fill[sea] (\x,\y) circle (1.45pt);
+\node[anchor=west,rust] at (6.5,8.85) {$10f$};
+\node[anchor=west,sea] at (6.65,1.32) {$10Lf$};
+\node[below] at (5,-1.02) {$10\,\mu(\{1\})$};
+\end{tikzpicture}
+\end{center}
+\img{\textbf{Figure 6.} A two-point space. The red line interpolates
+the eleven prescribed costs linearly. The green line is the lower
+envelope in \eqref{eq:env}. At the sixth tick after zero, moving to
+the ninth tick costs three units and leaves one unit of the original
+cost. Both axes are multiplied by ten.}
+
+\head{A weaker sufficient condition}
+The proof of Proposition~\ref{prop:reduce} only needs the following
+condition at each $\mu\notin\BB$. There are $\epsilon>0$ and
+infinitely many $j$ such that
+\[
+    |\Phi_j(\nu)|\ge\epsilon
+            \quad\text{whenever }\vv(\nu,\mu)<\epsilon.
+\]
+In fact this condition is equivalent to
+$\limsup_j L|\Phi_j|(\mu)>0$. One direction follows by considering
+the two terms of the cost. For the other, use indices at which the
+infimum exceeds $2\epsilon$.
+
+\head{Loss of continuity on the line}
+For $X=\R$ put $x_i=1/i$,
+$\nu_i=\tfrac34\delta_{x_i}+\tfrac14\delta_{i+2}$, $i\ge1$.
+The family $F=\{\nu_i:i\ge1\}$ is weakly closed. No subsequence
+with indices tending to infinity is uniformly tight. The set
+$D=\{\nu:\nu(\{0\})\ge1/2\}$ is weakly closed and disjoint from $F$.
+Choose a weakly continuous $f$ valued in $[0,1]$, zero on $F$ and
+one on $D$, by taking the ratio of distance to $F$ to the sum of
+the two distances in a compatible metric. Then
+\[
+       Lf(\delta_{x_i})\le\tfrac14,\qquad Lf(\delta_0)\ge\tfrac12.
+\]
+Indeed a law outside $D$ has distance greater than $1/2$ from
+$\delta_0$. Even though $\delta_{x_i}\to\delta_0$ weakly, the
+envelope fails to be lower semicontinuous there. This example
+concerns the specific operator $L$. The next result
+gives a different reduction on a class of spaces including the line.
+
+\subpage{A reduction on a countable union of compact sets}\label{sec:exhaust}
+
+There is a way around the failure of lower semicontinuity when
+$X$ is $\sigma$-compact. It uses heredity at a different step.
+
+\begin{proposition}\label{prop:exhaust}
+Assume the hypotheses on $\BB$ and $\Phi$ of Theorem~\ref{th:mz}.
+Suppose $X$ is $\sigma$-compact. Then $\BB$ has
+a reduction \eqref{eq:reduction} with weakly continuous coordinates
+that is Lipschitz from variation to the supremum norm.
+\end{proposition}
+
+\begin{proof}
+Exhaust $X$ by increasing nonempty compact sets $K_n$. Fix $n$
+and write $C=K_n$. On $\PP(C)$ let $f_j$ be the envelope
+of the restriction of $|\Phi_j|$ to $\PP(C)$. It is weakly
+continuous by Lemma~\ref{lem:env}. Extend it to subprobabilities
+on $C$ by
+\[
+           F_j(\xi)=a f_j(\xi/a),\quad a=\xi(C)>0,
+              \qquad F_j(0)=0.
+\]
+This is weakly continuous since $0\le F_j(\xi)\le a$. It is
+$2$-Lipschitz for the full variation norm. Indeed for masses
+$a,b>0$ one has
+$a\vv(\xi/a,\eta/b)\le(\|\xi-\eta\|_{\rm var}+|a-b|)/2$.
+The zero case follows from the mass bound.
+
+Choose a weakly continuous probability kernel $x\mapsto P_x$ on
+$C$ with $P_x=\delta_x$ for $x\in C$. For example choose a dense
+sequence $(y_l)_{l\ge1}$ in $C$. For $x\notin C$ assign masses at
+$y_l$ proportional to $2^{-l}(2d(x,C)-d(x,y_l))_+$ using a bounded
+compatible metric. The normalizer is positive, the numerator for each
+bounded continuous test and the denominator converge uniformly,
+and the supports shrink to the limiting point as $x$ tends to a
+point of $C$.
+
+Define $R_j\mu=\int(1-jd(x,C))_+P_x\,d\mu(x)$.
+It is weakly continuous and contracts the full variation norm.
+For each fixed $\mu$, $R_j\mu$ tends to $\mu|_C$ in variation,
+since the contribution from outside $C$ tends to zero in mass.
+Thus
+\[
+       |F_j(R_j\mu)-F_j(\mu|_C)|\longrightarrow0
+\]
+even though the test varies with $j$. Use the coordinates
+$2^{-n-1}F_j(R_j\mu)$ for all pairs $n,j$, in any enumeration.
+They are weakly continuous with a common variation Lipschitz
+bound. On $\BB$, heredity gives convergence for each fixed $n$
+by normalizing $\mu|_C$ when nonzero. The factors $2^{-n-1}$
+handle the remaining $n$ uniformly. Outside $\BB$, some $n$ has
+$\mu(K_n)>0$ and normalized restriction outside $\BB$, since
+these probabilities tend in variation to $\mu$ and $\BB$ is
+variation closed by \eqref{eq:test}. For this fixed $n$,
+Proposition~\ref{prop:reduce} on $C$ gives failure of convergence
+to zero. The proof of that proposition uses only the coordinate
+hypotheses.
+\end{proof}
+
+\newsec{Protecting bands of coordinates}\label{sec:band}
+We begin the construction in Theorem~\ref{th:family}.
+\head{The initial law}
+Use a bounded complete metric $d$ for $X$. On $\PP(X)$ let
+\[
+ d_w(\mu,\nu)=
+ \sup_{\|f\|_\infty\le1,\ \Lip_d(f)\le1}|\mu(f)-\nu(f)|.
+\]
+This metric induces weak convergence. Choose an open $d_w$-ball
+with closure in $\mathcal V$. A finitely supported probability
+approximates its center. Around its distinct atoms take small
+nonempty open balls with pairwise disjoint closures and replace
+the atoms by the corresponding $\lambda_U$, keeping the weights.
+This gives a single law inside the ball. We use it at stage zero.
+
+\head{Uniformity of perturbations}
+Suppose finitely many new laws $\xi_b$ each have a predecessor
+$\nu_{p(b)}$. An arbitrary mixture $\sum_b w_b\xi_b$ can be compared
+with $\sum_b w_b\nu_{p(b)}$. For either $d_*=d_w$ or $d_*=\vv$,
+\begin{equation}\label{eq:pair}
+ d_*\Big(\sum_b w_b\xi_b,\sum_b w_b\nu_{p(b)}\Big)
+        \le\sum_b w_b d_*(\xi_b,\nu_{p(b)}).
+\end{equation}
+A duplication of an index alone thus costs zero.
+
+\head{A finite band}
+Let $S_s$ be the convex hull of the finite list of laws at stage
+$s\ge0$. Every law in this list belongs to $\mathcal A$.
+Thus $S_s\subset\mathcal A\subset\BB$ and $S_s$ is compact even
+for variation, being the continuous image of a finite simplex.
+Write
+\[
+ \omega(u)=\sup\{|\psi_j(\mu)-\psi_j(\nu)|:
+                    j\ge1,\ \vv(\mu,\nu)\le u\}.
+\]
+Then $\omega(u)\to0$ as $u\downarrow0$. A finite variation net
+in $S_s$ shows that $\psi_j\to0$ uniformly on $S_s$.
+
+\begin{lemma}\label{lem:band}
+Suppose each move can be made within an arbitrary prescribed weak
+tolerance of the predecessor laws, and the maximum variation cost
+$v_s$ of the move $s\to s+1$ tends to zero. The weak tolerances
+can be chosen successively so that every weak limit of a sequence
+$\xi_s\in S_s$ belongs to $\mathcal V\cap\BB$, and the convergence
+of $\psi_j$ is uniform on the set of all these limits.
+\end{lemma}
+\begin{proof}
+Let $\epsilon_s=1/(s+1)$. At stage $s$ we have a weakly open
+$\mathcal V_s\supset S_s$ with closure in $\mathcal V$, beginning
+with the initial ball. Choose strictly increasing $J_s$ so that
+$\sup_{S_s}\psi_j<\epsilon_s$ for $j\ge J_s$. Compactness and
+\eqref{eq:pair} allow a positive weak tolerance guaranteeing
+$S_{s+1}\subset\mathcal V_s$. Perform the move. For $j\ge J_s$
+we have $\sup_{S_{s+1}}\psi_j\le\epsilon_s+\omega(v_s)$.
+Choose $J_{s+1}$ now. By upper semicontinuity and compactness
+there is an open $\mathcal V_{s+1}\supset S_{s+1}$ such that
+\[
+ \cl{\mathcal V_{s+1}}\subset
+ \mathcal V_s\cap
+ \bigcap_{J_s\le j<J_{s+1}}
+    \{\psi_j<2\epsilon_s+\omega(v_s)\}.
+\]
+Every limit lies in each of these closures. The bound tends to
+zero and the consecutive finite bands cover a tail of the indices.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.93cm,y=.64cm,font=\small]
+\foreach \x/\lab in {0/s,2.45/{s+1},6.3/{s+2},10.4/{s+3}}{
+ \draw[navy] (\x,-.55)--(\x,1.12);
+ \node[below] at (\x,-.55) {$J_{\lab}$};}
+\foreach \l/\r/\i/\col in {0/2.45/{s+1}/mint,2.45/6.3/{s+2}/sky,6.3/10.4/{s+3}/peach}{
+ \fill[\col] (\l+.025,.05) rectangle (\r-.025,1.04);
+ \node at ({.5*(\l+\r)},.54) {$S_{\i}$};}
+\end{tikzpicture}
+\end{center}
+\img{\textbf{Figure 7.} A band starts at the cutoff for one simplex
+and is protected on a neighborhood of the next simplex. No rate
+for the growth of $J_s$ is needed.}
+
+\newsec{Moving a small part of a probability}\label{sec:moves}
+
+A \emph{cell} is a nonempty open set $P$ carrying a specified
+mass $w>0$ with distribution $w\lambda_P$. All families used in a
+single operation are finite. When a cell is refined, each new cell
+has closure inside the old cell. Its mass is positive, and all the
+new masses belonging to that cell add up to $w$. Except when
+duplicating a list, we require disjoint closures among siblings.
+
+\begin{lemma}\label{lem:zones}
+Given $\eta,\delta,\tau>0$, a cell can be replaced by at least
+four cells of diameter at most $\eta$ and relative mass at most
+$\delta$ each, at variation cost less than $\tau$ times the original
+mass.
+\end{lemma}
+
+\begin{proof}
+Work with $\lambda_P$. At each point of $P$ take an open ball with
+closure in $P$, diameter below $\eta$ and mass less than
+$\min(\delta/2,1/8)$. This is possible by diffuseness. Use a
+countable subcover, selecting a finite initial part missing mass
+less than $\min(\tau/2,1/4)$. Subtract earlier balls from each
+successive ball. By inner regularity, choose disjoint compact
+subsets of the resulting pieces, losing in total less than
+$\min(\tau/2,1/4)$ more. Discard empty sets. Choose open
+neighborhoods of the remaining compact sets with disjoint closures
+inside their respective balls.
+
+Their union $V$ has mass greater than $1/2$ and greater than
+$1-\tau$. Replace $\lambda_P$ by $\lambda_V$. The variation cost
+is $1-\lambda_P(V)$. The relative mass of each component in this
+mixture is less than $\min(\delta,1/4)$. In particular the required
+number of cells is present.
+\end{proof}
+
+\head{Two uses of refinement}
+We call the little cells given by Lemma~\ref{lem:zones}
+\emph{zones} when they are to be retained as containers for a
+whole generation. Even after further refinements the total mass
+in a zone stays fixed. In a second operation we will move the
+entire mass of some zones to meet open conditions. That operation
+can be arbitrarily small for $d_w$, even if it costs the whole
+mass of the selected zones in variation. The next lemma states
+the needed finite version.
+
+\subpage{Open conditions on new cells}
+
+Suppose finitely many cells must be refined. The list may include
+identical copies belonging to two different laws. In each listed
+cell one may require a finite list of witnesses, each given by an
+open condition on a finite tuple realizable in the cell.
+The number of coordinates of a witness is fixed upon choosing
+one such realization.
+
+\begin{lemma}\label{lem:refine}
+For every positive weak tolerance we can refine the listed cells
+so that their new conditional mixtures approximate their original
+conditional laws within this tolerance for $d_w$. All outgoing
+cells together have disjoint closures, even between copies.
+Each required witness has designated outgoing cells whose closed
+product lies in the prescribed open set. In addition, for any
+finite list of dense open relations, every ordered selection of
+distinct outgoing cells of matching arity has its closed product
+inside the corresponding relation.
+\end{lemma}
+
+\begin{proof}
+In each cell approximate its conditional law weakly by a finite
+atomic law supported in the cell, with strictly positive weights.
+For each atom take a small open neighborhood in the cell. Add a
+separate point for every coordinate of each requested witness,
+using a small open box about a realization on which the condition
+persists. Give all these extra points positive weights, taking a
+sufficiently small total mass from the initial approximation.
+Repeated coordinates of an original realization cause no difficulty
+because the box is open in the full product.
+
+The finitely many points can vary independently within these
+neighborhoods. Coincidences form nowhere dense sets, since $X$ has
+no isolated points. Each projection onto distinct coordinate slots
+is open, so membership of the projected tuple in a dense open
+relation imposes a dense open condition in the product box.
+Choose the points in the intersection of all these finitely many
+conditions. Shrink around them to open cells of pairwise disjoint
+closures, small enough that every required product of closures
+lies in the chosen open set. Replace the atoms by the corresponding
+conditional laws. The initial approximation, the weights assigned
+to witnesses and the diameters can each be chosen so the final
+error stays within the given tolerance.
+\end{proof}
+
+Only the indicated cells are modified. If all cells of a law
+in zones of total mass $b$ are treated, the variation cost for
+the law is at most $b$, by \eqref{eq:pair}.
+
+\newsec{Separating the two copies}\label{sec:rounds}
+Use generations $r=1,2,\ldots$ and
+$\delta_r=2^{-r-3}$. At the beginning of generation $r$, each
+binary string $u$ of length $r-1$ has a list of spatial parents.
+These are cells of total mass one for that string, with disjoint
+closures across the whole collection of strings. The initial
+parents are the cells of the initial law in Appendix~\ref{sec:band}.
+
+Divide each parent $P$ into zones by Lemma~\ref{lem:zones}, with
+diameters at most $2^{-r}$ and relative masses at most $\delta_r$.
+The first division is an initial move. Later divisions are included
+in the preceding final round as described below. Make two identical
+copies of each divided list, with indices $u0,u1$. The two copies
+in each zone initially coincide.
+
+\head{One round}
+Select one zone of every parent. In each selected zone replace
+\emph{all} current cells in \emph{both} copies, using
+Lemma~\ref{lem:refine} simultaneously over the whole selection.
+Impose the dense open relations $G_{k,i}$ for $k,i\le r$.
+Other than the additional zones for witnesses described in
+Appendix~\ref{sec:witness}, leave all remaining cells alone. In each law
+the selected zones have total mass at most $\delta_r$.
+Every change can be as small as required in $d_w$.
+
+\head{All rounds}
+Use each assignment of one zone to each parent once. In particular
+every zone is selected, so at the end the two copies within each
+zone have been separated. Further refinements retain separation.
+Thus the resulting cells form a globally disjoint family of
+parents for generation $r+1$.
+
+Consider $k$ different parents and a choice of one zone in each.
+The choice extends to a full assignment. The round using this
+assignment puts all ordered $k$-tuples of descendants from these
+zones, in any choice of copies, in $G_{k,i}$ for $i\le r$ and
+$k\le r$. This assertion is permanent, since only subsets of
+the outgoing cells are used subsequently.
+
+\head{How many rounds are needed?}
+For the tuple conditions it suffices that the assignments project
+onto every choice on at most $r$ parents. This is the covering
+array property, with the zones as symbols. The full product
+always works. The proof uses only finiteness, coverage, and the
+possibility of putting a suitable assignment first.
+
+\newsec{Scheduling the witnesses}\label{sec:witness}
+The order of the following choices matters. A witness, once
+installed, persists in all further descendants of the law in
+question. Indeed every designated cell has descendants in each
+child law. Choosing one point from each of those parts preserves
+membership in the open set by the closed product condition.
+
+\head{A reserve}
+In a parent and a given copy, reserve one current cell inside
+a zone that will be left out of the tuple selection of the round.
+When working with both copies we use the same zone and one cell
+in each copy. They may be identical. We require the following
+at the beginning of a round, for a common integer $N$ and a finite
+range of families $a$.
+\begin{equation}\label{eq:reserve}
+ \text{Each reserved cell realizes } W_{a,n}
+                  \quad\text{for all indicated }a,\quad n\ge N .
+\end{equation}
+This concerns the open cells themselves. Only finitely many of
+these witnesses will be placed in their descendants at this round.
+
+In ordinary rounds reserve in every parent, for $a\le r$.
+In the first round of generation 1 choose any such zones outside
+the tuple selection, then choose $N$ by \eqref{eq:loc}. The first
+round of a later generation has inherited reserves in just some
+parents, for $a\le r-1$. Their purpose is described on the next page.
+
+\head{Passing to the next round of the same generation}
+In each parent choose one zone avoiding three possible exclusions,
+namely its current reserve zone if any, its current selected zone,
+and its selected zone in the next round. Four zones suffice.
+In each copy choose a current cell in the chosen zone for the next
+reserve. All these cells will be unchanged by the present round.
+Use \eqref{eq:loc} to choose a common $N'>N$ such that the next
+reserves satisfy \eqref{eq:reserve} with $N'$ for $a\le r$.
+
+Now place the current witnesses for $N\le n<N'$ and all currently
+indicated families. In each current reserve zone refine every
+cell in both copies, imposing the witness conditions in the
+designated cells by Lemma~\ref{lem:refine}. These zones are disjoint
+from the tuple selections. Carry out the tuple refinements of
+Appendix~\ref{sec:rounds} as well. Continue with $N'$.
+Thus the required starting index for the next round is known
+\emph{before} the present finite interval is filled.
+
+\subpage{The last round and the first round}
+
+Fix a parent $P$ at the last round of generation $r$. In this
+parent take a zone outside the current reserve and the current
+tuple selection. That zone has already had its own selection in
+an earlier round. Consequently the two copies there are disjoint.
+For each copy $b\in\{0,1\}$ choose one current cell $C_b$ in that
+zone. It survives the round as a parent of generation $r+1$.
+
+Plan the next division of $C_b$ by Lemma~\ref{lem:zones} now.
+Distinguish one of its new zones $D_b$. Make these choices for
+every $P$. Choose $N'>N$ so that every $D_b$ realizes every
+$W_{a,n}$ for $a\le r$ and $n\ge N'$. This uses only a finite
+list of nonempty open sets and \eqref{eq:loc}.
+
+Fill the current reserves on $[N,N')$, perform the last tuple
+selection, and divide the resulting cells for generation $r+1$,
+using exactly the planned divisions for the $C_b$. In that
+generation order the assignments so that the first selection
+avoids the distinguished zones. Such an assignment exists since
+at most one zone was distinguished in any new parent.
+Duplicate as usual. For the first round reserve each $D_b$ itself
+in \emph{both} new copies, with starting index $N'$ and families
+$a\le r$. All parents other than the $C_b$ begin without a reserve.
+In the second round all parents have reserves for $a\le r+1$.
+
+\begin{center}
+\begin{tikzpicture}[x=.87cm,y=.8cm,font=\small]
+\fill[sky,rounded corners=2pt] (0,2.35) rectangle (12,2.98);
+\node at (6,2.67) {one parent $P$ in generation $r$};
+\foreach \l/\b in {0/0,6.25/1}{
+ \draw[navy] (\l+2.86,2.35) -- (\l+2.86,1.95);
+ \fill[mist] (\l,1.22) rectangle (\l+5.75,1.95);
+ \node[anchor=west] at (\l+.12,1.59) {copy $\b$};
+ \fill[mint] (\l+2.26,1.32) rectangle (\l+4.97,1.85);
+ \node at (\l+3.62,1.59) {$C_{\b}$};
+ \draw[sea] (\l+2.4,1.32)--(\l+.35,.78);
+ \draw[sea] (\l+4.86,1.32)--(\l+5.42,.78);
+ \foreach \j in {0,1,2,3}{
+  \fill[sky] (\l+.35+1.28*\j,.22) rectangle (\l+1.54+1.28*\j,.78);}
+ \fill[peach] (\l+1.63,.22) rectangle (\l+2.82,.78);
+ \node at (\l+2.22,.50) {$D_{\b}$};}
+\end{tikzpicture}
+\end{center}
+\img{\textbf{Figure 8.} Before the last round, select a cell that
+will be unchanged in each copy. In its next division, reserve the
+orange zone for all continuations of that copy. Other parents of
+the next generation are omitted.}
+
+\subpage{Costs and the limit set}
+
+At each round the selected and reserve zones together account
+for mass at most $2\delta_r$ in each law. Lemma~\ref{lem:refine}
+allows all the modifications there to fit any prescribed weak
+tolerance. In a last round, allocate half the tolerance to these
+modifications and half to the next division. Before picking the
+$D_b$, fix a variation tolerance $\tau_r\le\delta_{r+1}$ so small
+that $2\tau_r$ fits the second half, since $d_w\le2\vv$.
+Apply that relative tolerance to each division, including the
+ones planned in advance. Their total variation cost per law is
+at most $\tau_r$. No bound on the integers $N'$ is required.
+
+Count a last round and the subsequent division as a single move,
+followed by duplication at zero cost. All other rounds are single
+moves. After the initial division, the variation costs are bounded
+by $2\delta_r+\delta_{r+1}$, tending to zero since each generation
+is finite. We may therefore enforce Lemma~\ref{lem:band} throughout.
+The indices $J_s$ of the tests and $N$ of the witnesses serve
+different purposes. The next $J_s$ is fixed only after the entire
+move is complete.
+
+\head{The spatial tree}
+At the end of each generation, before the next division, take all
+parent closures for the next generation as a finite level of a
+tree, retaining their binary indices. Join a cell to the parent
+that contained it before duplication. The level sets of closures
+are pairwise disjoint, each closure lies inside its parent, and the
+maximum diameter on level $r$ is at most $2^{-r}$.
+Each infinite path has a unique limit by completeness. The path
+space is compact by finite branching, and the limit map is
+continuous and injective. Write $K$ for its image.
+
+Reading the binary indices gives a continuous map $\pi$ onto
+$\CC$. Each parent has descendants in at least four zones in
+each of its two copies. Hence even after prescribing a binary
+path there are always distinct spatial continuations. Thus $K$
+and every $K_t$ are nonempty compact metrizable spaces with a
+clopen basis and no isolated points, hence are Cantor sets.
+Distinct points are in distinct parents at all sufficiently late
+generations. The tuple argument of Appendix~\ref{sec:rounds} now gives
+the first conclusion of Theorem~\ref{th:family}.
+
+\subpage{The measures and uniformity over parameters}
+
+For fixed $t$, retain at each level just the cells indexed by
+the corresponding prefix of $t$. Give each cell cylinder its
+specified mass. These assignments are consistent because at a
+duplication each copy receives the full parent mass. They give
+a probability on the path space, hence a probability $\mu_t$
+on $K_t$. Every cylinder has positive mass and the largest mass
+at level $r$ is at most $\delta_r$. Thus $\mu_t$ is diffuse and
+has full support on $K_t$. When two parameters share their first
+$r$ digits, the two laws have equal masses in the same level-$r$
+cells. Therefore their $d_w$ distance is at most $2^{-r}$.
+
+\head{Local witnesses}
+Fix a parent in generation $r$ and a parameter passing through
+that parent, meaning that its binary prefix is the index of the
+parent. For each $a\le r$, from the second round of that generation
+onward, every successive interval $[N,N')$ places witnesses inside
+the parent for every continuation of its index. In a first round
+after a change of generation this is ensured by the inherited
+reserves in the $C_b$ for each previous parent. In later rounds
+it holds in every descendant parent. The intervals abut and
+$N$ increases strictly. Their union contains a tail.
+
+If $U$ meets $K_t$, a sufficiently late parent along a point
+of the intersection has closure in $U$. We can take its generation
+$r\ge a$. The same parent works for every parameter in its binary
+cylinder. Finitely many such cylinders cover a given compact $H$
+in the statement. Taking the largest of their starting indices
+proves the required uniformity.
+
+\head{All mixtures}
+For $\sigma\in\PP(\CC)$ mix the stage laws using the $\sigma$-masses
+of their binary cylinders. At any stage in generation $r\ge2$
+both this law and $T\sigma$ have the same masses in the parents
+at the beginning of the generation. Hence their $d_w$ distance
+is at most $2^{1-r}$. The mixture is in $S_s$.
+Lemma~\ref{lem:band} gives $T\sigma\in\BB\cap\mathcal V$ and the
+uniform tail estimate. The map $T$ is affine and weakly continuous
+by integration. It contracts variation since $\mu_t(A)\in[0,1]$
+for each Borel $A$, and $\pi_*T\sigma=\sigma$ gives the reverse
+bound. Compactness of $\PP(\CC)$ gives the weak embedding.
+This proves Theorem~\ref{th:family}.\hfill$\square$
+
+\newsec{From a hereditary family to tuples}\label{sec:category}
+
+We prove Theorem~\ref{th:mz}. Let $\II$ have the property of
+Baire and be nonmeager in $\KK(X)$. On some nonempty basic
+Vietoris open set
+\[
+ \mathcal O=\langle V_1,\ldots,V_h\rangle
+ =\{F:F\subset U,\ F\cap V_i\ne\varnothing\ (1\le i\le h)\},
+ \qquad U=\bigcup_i V_i,
+\]
+the family $\II$ is comeager. For each $k\ge1$ let
+\[
+ \Gamma=\{(F,x_1,\ldots,x_k)\in\mathcal O\times U^k:
+                    x_i\in F\ (1\le i\le k)\}.
+\]
+It is Polish, being relatively closed. The projections onto
+$\mathcal O$ and $U^k$ are open surjections. Indeed, intersect
+$\Gamma$ with a basic box
+$\langle O_1,\ldots,O_l\rangle\times\prod_i W_i$ whose first
+factor is in $\mathcal O$. The first projection imposes the
+further open requirements of meeting all $W_i$. The second is
+$\prod_i(W_i\cap\bigcup_j O_j)$ since one can adjoin a point
+from each $O_j$ to any such tuple.
+
+\head{Images of comeager sets}
+Under an open continuous surjection $p:Y\to Z$ between Polish
+spaces, the image of a comeager set contains a comeager set.
+To see this, write a dense $G_\delta$ inside the given set as
+$\bigcap_n D_n$ with $D_n$ dense open. For each nonempty member
+$V$ of a countable base of $Y$, $p(V\cap D_n)$ is open and dense
+in $p(V)$. Outside a meager exception in $Z$, simultaneously for
+all $n,V$, every fiber meeting $V$ meets $V\cap D_n$. Thus each
+$D_n$ cuts such a fiber in a relatively open dense set. Apply
+the Baire theorem in the nonempty closed fiber.
+
+The preimage of $\II\cap\mathcal O$ under the first projection
+is comeager. Its image under the second therefore contains a
+comeager relation $R_k\subset U^k$. Heredity puts the finite
+set underlying each tuple there in $\II$.
+
+\head{Localization}
+Use Theorem~\ref{th:family} on the Polish space $U$ with
+$\lambda_U$, where $\lambda\in\BB$ is diffuse with full support.
+The inclusion $U\to X$ induces a weakly continuous isometry for
+variation on probabilities. The pullback of $\BB$ contains every
+required finite mixture by heredity. Use the tests from
+Proposition~\ref{prop:reduce} pulled back to $\PP(U)$ and take the
+witness conditions to be vacuous. The entire resulting $K$ works
+for the finite subsets. For a diffuse law of support $K$, use
+$T\sigma$ with $\sigma$ of full support. Every cell has positive
+mass for this mixture.\hfill$\square$
+
+\newsec{Digit tests and witness counts}\label{sec:cubeproof}
+\begin{lemma}\label{lem:hereditary}
+The class $\{\nu:D_j(\nu)\to0\}$ is hereditary and contains
+$\lambda$.
+\end{lemma}
+\begin{proof}
+The product law has $D_j=0$. Suppose $D_j(\nu)\to0$ and
+$\eta=g\nu$ is a probability. For a density $g$ constant on the
+cylinders of length $l$, $D_j(\eta)\le\|g\|_\infty D_j(\nu)$ for
+$j>l$, by \eqref{eq:digit}. General densities are approximated
+in $L^1(\nu)$ by these, by taking conditional expectations on
+the finite partitions. The common Lipschitz bound gives the result.
+\end{proof}
+
+For a subset $E$ of the cube write $N(E,s)$ for the least number
+of closed balls of radius $s$ covering it. Fix any positive
+sequence $w_n\to\infty$. For the witness at $n$ require at least
+\[
+                      m_n=\left\lceil q^{dn}/w_n\right\rceil
+\]
+points whose images under $\rho$ have mutual distances strictly
+larger than $2q^{-n}$. This is open. Each nonempty open subset of
+$\Omega$ contains a cylinder whose image is a cube with interior.
+In that cube a grid of spacing $3q^{-n}$ yields at least
+$c q^{dn}$ points for large $n$, for a constant $c>0$ depending on
+the cube. This proves \eqref{eq:loc}. We may take countably many
+such sequences simultaneously.
+
+
+\begin{proof}[Proof of Theorem~\ref{th:cube}]
+Every nonempty basic open set of $\Omega^k$ maps under $\rho^k$
+to a set with nonempty interior. Hence the preimage of every
+dense open set is dense open. Apply Theorem~\ref{th:family}
+with the pullback relations and with \eqref{eq:digit} as tests.
+Add the unary condition that no image coordinate is an integer
+multiple of $q^{-l}$ for any $l\ge0$. This removes a countable
+union of nowhere dense hyperplanes. On the compact set obtained,
+$\rho$ is injective, hence a homeomorphism onto its image. It
+transports the projection and all the measures, preserving
+variation. Each radius-$q^{-n}$ ball contains at most one of
+the witness points. This proves \eqref{eq:cover}.
+\end{proof}
+
+\newsec{Digit blocks and oscillatory integrals}\label{sec:block}
+\head{Replacing a digit block}
+For a probability on a finite sequence of symbols, replace the
+final symbol by a fresh uniform symbol, independent of the past.
+The variation distance is the expected conditional discrepancy
+of this symbol. Then do the same for the next-to-last symbol,
+keeping the fresh final one independent. The true prefix law is
+unchanged at each step. Thus the cost of replacing the symbols in
+positions $b+1,\ldots,h$ of a prefix of length $h$ is at most
+$\sum_{j=b+1}^h D_j$. For the $l$ factors the costs add as upper
+bounds, by replacing the factors successively. In particular the
+cost is at most
+\[
+            l\sum_{j=b+1}^{h}\sup_{\mu\in\mathcal M}D_j(\mu).
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=.71cm,y=.63cm,font=\small]
+\foreach \x in {0,...,15}{
+ \ifnum\x<4\def\co{sky}\else
+ \ifnum\x<12\def\co{mint}\else\def\co{peach}\fi\fi
+ \fill[\co] (\x,0) rectangle (\x+.94,.82);}
+\foreach \x/\labeltxt in {4/{n-L},8/n,12/{n+L}}{
+ \draw[navy] (\x-.03,-.08)--(\x-.03,1.08);
+ \node[above] at (\x-.03,1.08) {$\labeltxt$};}
+\node at (1.97,-.52) {true prefix};
+\node at (7.97,-.52) {fresh uniform block};
+\node at (13.97,-.52) {fine tail};
+\end{tikzpicture}
+\end{center}
+\img{\textbf{Figure 9.} Work first at a fixed block length $2L$.
+Matching through $n+L$ makes the contribution of all later digits
+small at frequency about $q^n$.}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rate}]
+Choose a nonnegative smooth compactly supported function $\phi$ on
+$\R$ at least one on $[0,1]$. For $j\ge1$ periodize
+$\phi(q^j x)$ to obtain $P_j$. Its mean is $q^{-j}\int\phi$ and its
+Fourier coefficients have uniformly bounded absolute sum, since
+they are $q^{-j}\widehat\phi(k/q^j)$ and
+$|\widehat\phi(u)|\le C/(1+u^2)$.
+Choose increasing integers $n_j\ge j$ so that
+$\eta_n\le2^{-j}$ for $n\ge n_j$.
+Take the limsup of the open events
+$0<\{q^{n_j}x\}<q^{-j}$, deleting the $q$-adic endpoints.
+Each tail union is dense because the grid spacing tends to zero.
+
+Each event requires $j$ zero digits after position $n_j$.
+The block estimate bounds its probability in the first case by
+$q^{-j}+O(j2^{-j})$. In the second case majorize the indicator by
+$P_j(q^{n_j}x)$. Its nonconstant frequencies have modulus at least
+$q^{n_j}\ge n_j$, so its integral is $O(q^{-j}+2^{-j})$.
+Both estimates are summable. The first Borel--Cantelli lemma
+proves the two conclusions.
+\end{proof}
+
+\subpage{Linearization on the prefix cubes}
+
+\begin{proof}[Proof of Theorem~\ref{th:fourier}]
+Choose $n$ by $q^n\le |t|<q^{n+1}$. Fix $L\ge1$ and use
+$b=n-L$, $h=n+L$ with $n>L$. Each prefix of length $b$ with
+positive product mass corresponds to a cube $C$ of side $q^{-b}$
+meeting $K^l$. Intersections on faces cause no ambiguity for the
+coded points. For large $n$ every such cube is inside the domain
+of $F$, with a common bound on $|\nabla F|$ there.
+
+Fix $c>0$. In a cube meeting
+$K^l\cap\{|\nabla F|\ge c\}$ choose a point $x_C$ in this
+intersection. Leave all other cubes untreated. Their total absolute
+contribution is at most
+$\int_{\{|\nabla F|\le c\}}|a|\,d\nu$.
+In the chosen cubes freeze $a$ at $x_C$, with a total error
+$o(1)$ as $n\to\infty$ by uniform continuity. Replace the conditional
+measure in each chosen cube by normalized volume, retaining its
+weight. The total error in the resulting oscillatory sum is at most
+\[
+ 2\|a\|_\infty l\sum_{j=b+1}^{h}\sup_{\mathcal M}D_j
+                 +C_1 q^{-L}.
+\]
+Indeed couple the true and uniform length-$2L$ blocks conditional
+on each true prefix, maximizing agreement by keeping the common
+part of their finite laws. Complete the uniform digits with an
+independent uniform tail. In expectation the mismatch probability
+is bounded by the preceding block estimate because the prefix
+marginals agree. On agreement the distance is at most
+$\sqrt D q^{-h}$, and $|t|q^{-h}\le q^{1-L}$.
+
+For each chosen cube linearize $F$ at $x_C$. The error after
+multiplication by $|t|$ is at most
+$C_2 q^L\omega_F(\sqrt D q^{-b})$, where $\omega_F$ is a common
+modulus for the gradient on a fixed compact neighborhood.
+This tends to zero for fixed $L$. Some partial derivative has
+modulus at least $c/\sqrt D$. Integrating the linear phase in
+this coordinate bounds its normalized average in modulus by
+$\sqrt D/(\pi c|t|q^{-b})\le\sqrt D q^{-L}/(\pi c)$.
+
+First take $n\to\infty$, then $L\to\infty$. The remaining bound
+is the supremum of the integrals on $\{|\nabla F|\le c\}$.
+For $c\downarrow0$ these suprema decrease to the right side of
+\eqref{eq:crit}. Indeed take a convergent subsequence of approximate
+maximizers and apply upper semicontinuity at each fixed larger
+threshold, then continuity from above. The same proof works on a
+singleton family. Approximation by continuous functions in
+$L^1(\nu)$ proves the last assertion.
+\end{proof}
+
+\newsec{Real algebraic branches}\label{sec:algebraicproof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:field}]
+Impose on distinct tuples the nonvanishing of every nonzero
+polynomial in the relevant number of variables with real algebraic
+coefficients. These are countably many dense open conditions.
+
+For each polynomial $G(X,Y)$ over $\mathbb Q$, consider the part of
+its real zero set where $G_Y\ne0$, with $X$ in the open cube.
+By the analytic implicit function theorem and second countability,
+cover it by countably many graph charts $Y=g(X)$ on open connected
+boxes $V$. A constant branch must take an algebraic value, since
+the coefficients of $G(X,Y)$ as a polynomial in $X$ vanish there
+and at least one coefficient is a nonzero rational polynomial in
+$Y$. For every nonconstant branch impose on the tuple the relation
+\[
+               X\notin V \quad\text{or}\quad g(X)\in\mathcal L .
+\]
+This is comeager. On each open subbox $g$ takes an interval of
+values with interior, by analyticity and connectedness. The
+preimage of a dense open subset of $\R$ is therefore dense open
+in $V$. A set meager in $V$ is meager in the ambient cube.
+
+Take $y\in E$. Only finitely many distinct points $x_1,\ldots,x_l$
+of $K$ are needed to make $y$ algebraic over the resulting rational
+function field. If none is needed the conclusion holds. Otherwise
+clear denominators in a minimal polynomial for $y$. Separability
+in characteristic zero gives $G(x,y)=0$ and $G_Y(x,y)\ne0$.
+The imposed relations now put $y$ among the algebraic or Liouville
+numbers. Elements of $\R$ algebraic over a subfield form a field.
+In this field any real square root of a positive element and any
+real root of an odd-degree polynomial over the field again belong
+to it by transitivity of algebraicity. This gives real closedness.
+
+Finally every product in $\mathcal M_l$ gives the repeated-coordinate
+diagonals zero mass because the factors are diffuse. On distinct
+tuples a nonconstant rational function takes a transcendental
+value by algebraic independence, and some partial derivative is
+nonzero there by the same argument. With $P=A/B$, the closed sets
+$\{|B|\le\epsilon\}\cap K^l$ thus have mass tending to zero uniformly
+over $\mathcal M_l$, by compactness as in Theorem~\ref{th:fourier}.
+Use a continuous cutoff zero for $|B|\le2\epsilon$ and one for
+$|B|\ge3\epsilon$. Replace the phase by a smooth function agreeing
+with it on $|B|\ge2\epsilon$, using a second cutoff away from
+$|B|\le\epsilon$. Apply \eqref{eq:crit} with the cut amplitude
+and let $\epsilon$ decrease to zero. Approximation in $L^1$ gives
+the fixed-law assertion.
+\end{proof}
+
+\newsec{Coloring clopen partitions}\label{sec:colour}
+
+We prove Theorem~\ref{th:embedding}. We first explain how to
+choose a new symbol subject to some prescribed values.
+Let $\alpha$ be one of the joint laws, of arity $k$. The current
+prefix on $Z$ is a locally constant map into a finite set $H$.
+Let $B$ be a clopen set on which a new symbol has been specified
+locally constantly. Take a finite clopen partition refining the
+prefix, $B$, and the prescribed values. Color its atoms outside
+$B$ independently and uniformly in $A$.
+
+For a tuple of law $\alpha$ call it good if its coordinates avoid
+$B$ and belong to distinct partition atoms. Let $\epsilon$ be
+the mass of the remaining tuples. Let $\gamma$ be the probability
+that two independent tuples are both good and share at least
+one atom between them. Write $D$ for the variation distance of
+the joint distribution of the prefix vector and the new symbols
+from the distribution retaining the same prefixes and using
+independent uniform symbols.
+
+\begin{lemma}\label{lem:colour}
+With $M=|H|^kQ^k$, one has
+$\E D\le\epsilon+\tfrac12\sqrt{M\gamma}$.
+\end{lemma}
+\begin{proof}
+The excluded mass contributes at most $\epsilon$.
+For the good tuples, form the vector of observed masses in the
+$M$ bins indexed by prefix and symbol vectors. Its expectation
+is exactly the uniform replacement on that part. The sum of the
+variances of its entries is at most $\gamma$. Indeed, expand each
+variance using two independently drawn tuples and the same
+coloring. If they have no atom in common, independence of the
+colors makes the covariance zero. Otherwise the sum of the joint
+indicator expectations is at most one, since each tuple occupies
+one bin. The subtracted products of expectations are nonnegative.
+Cauchy--Schwarz bounds the expected sum of absolute deviations
+by $\sqrt{M\gamma}$.
+\end{proof}
+
+As the mesh decreases, $\gamma\to0$. For each pair of coordinates
+from independent tuples the probability of equality is zero by
+diffuseness. Within one tuple the same holds by the distinctness
+hypothesis. Thus $\epsilon$ tends to the probability that some
+coordinate lies in $B$. For finitely many laws one can make the
+sum of the errors as small as desired beyond these unavoidable
+terms, by taking the partition sufficiently fine and choosing a
+coloring with sum at most its expectation.
+
+\subpage{Reserving a small part of the domain}
+
+Build a map from $Z$ into $\Omega$ one symbol at a time, always
+with locally constant prefixes. Call the image under $\rho$ of
+the resulting map $g$. Impose dense open relations on tuples of
+codes as in \linksec{sec:digits}, including distinct images for
+distinct inputs and avoidance of ambiguous expansions.
+
+At stage $r$ refine the preceding clopen partition of the domain
+to a finite clopen partition $\mathcal P_r$ of mesh below $2^{-r}$.
+Start with $\mathcal P_0=\{Z\}$. Require each old part to contain
+at least $r+1$ new parts. By diffuseness we can also ensure that
+the union $B$ of any at most $r$ new parts satisfies
+\[
+       \sum_{i=1}^r\sum_{j=1}^{k_i}
+              (\operatorname{pr}_j)_*\alpha_i(B)<2^{-r-2}.
+\]
+Here and below empty parts are discarded. Treat in turn all
+ordered lists of at most $r$ distinct parts of $\mathcal P_r$,
+taking $B$ to be their union. Each list uses a finite interval of
+new digit positions.
+
+\head{Free choices}
+At each position outside $B$ apply Lemma~\ref{lem:colour} to
+the first $r$ laws jointly, using the entire current prefix.
+The partition used for colors can be finer than $\mathcal P_r$.
+We require in addition that every symbol occur in each nonempty
+intersection of a free part of $\mathcal P_r$ with a current
+prefix class. After coloring, this can be imposed by changing the
+colors on finitely many very small clopen sets, one for each
+missing symbol. Preserve a nonempty clopen piece of every color
+already present. The absence of isolated points and diffuseness
+of the finitely many marginals make the sum of their masses on
+the changed sets arbitrarily small. For each joint law the cost
+in discrepancy is at most the probability that some coordinate
+is changed. We can therefore ensure
+$\sum_{i\le r} D_j(\nu_i)<2^{-r}$ at every new position $j$.
+
+\head{Prescribed choices}
+Inside each listed part subdivide by current prefix. Choose one
+infinite extension per resulting nonempty piece. They can be
+chosen simultaneously so that all tuples with one entry in each
+listed part in the specified order meet the first $r$ dense open
+conditions of that arity. This is the finite open projection
+argument of Lemma~\ref{lem:refine}. A common finite length suffices
+to secure the conditions on the corresponding closed cylinders.
+Prescribe those extensions on $B$ and use free choices elsewhere.
+Each list consumes at least one position.
+
+\subpage{Keeping enough prefixes through every interval}
+
+To obtain the covering estimate, insert a finite interval of
+entirely free choices \emph{before} selecting extensions for each
+list. Here the free rule applies to every part of $\mathcal P_r$.
+Suppose $m$ digits have been written so far. Choose $m'\ge m$
+large enough that
+\[
+                  w_n\ge 4^d Q^m \qquad(n\ge m').
+\]
+Write the free digits up to $m'$, then select the prescribed
+extensions as above. Every member of
+$\mathcal P_{r-1}$ contains a part of $\mathcal P_r$ outside $B$,
+since a list involves at most $r$ parts. From any one prefix
+present there at length $m$, every continuation is represented
+inside this free part through the end of the interval. Hence at
+each length $n\ge m'$ up to that end the old member represents
+at least $Q^{n-m}$ prefixes.
+
+\begin{center}
+\begin{tikzpicture}[x=.87cm,y=.71cm,font=\small]
+\foreach \x/\lab in {0/m,4/{m'},9/{h},12/{h'}}{
+ \draw[navy] (\x,0)--(\x,2.54);
+ \node[above] at (\x,2.54) {$\lab$};}
+\foreach \y in {0,1.37}{
+ \fill[mint] (.05,\y+.05) rectangle (3.95,\y+1.01);
+ \fill[mint] (9.05,\y+.05) rectangle (11.95,\y+1.01);
+ \node at (2,\y+.53) {free};
+ \node at (10.5,\y+.53) {free};}
+\fill[peach] (4.05,1.42) rectangle (8.95,2.38);
+\node at (6.5,1.9) {prescribed};
+\fill[mint] (4.05,.05) rectangle (8.95,1.01);
+\node at (6.5,.53) {all continuations};
+\node[anchor=east] at (-.12,1.9) {$B$};
+\node[anchor=east] at (-.12,.53) {$B^c$};
+\end{tikzpicture}
+\end{center}
+\img{\textbf{Figure 10.} From $m$ to $m'$ all parts realize each
+symbol. From $m'$ to $h$ each old part still has a free subpart.
+During the next free interval to $h'$ all counts multiply by $Q$
+per digit.}
+
+At the next free interval, every previously represented prefix
+continues in all ways, even if the partition has been refined.
+The bound $4^d Q^n/w_n$ therefore persists during this padding
+by the preceding tail inequality. At its end the new estimate
+takes over. This gives the bound eventually in every fixed
+partition member, since later levels refine it. Each represented
+prefix has a point in the final image. A ball of radius $q^{-n}$
+meets at most $4^d$ grid cubes of side $q^{-n}$. This proves
+\eqref{eq:cover} in every relatively open part by the clopen basis.
+
+The final map is continuous. Every tuple of distinct inputs
+eventually occupies distinct parts, so all relations hold and $g$
+is an embedding. Each stage is finite, giving $D_j(\nu_i)\to0$
+for every fixed $i$. The proof of Theorem~\ref{th:fourier} for a
+single law uses only the digit bound, now with alphabet $A^{k_i}$.
+Lemma~\ref{lem:hereditary} gives the last conclusion.
+\hfill$\square$
+
+\newsec{A bound uniform over a compact family}\label{sec:uniformproof}
+
+We give the changes to Appendix~\ref{sec:colour}. Fix one family
+$\mathcal F$ of arity $k$, a prefix map into $H$, and a prescribed
+clopen set $B$ with locally constant values as there. All these
+data are constant on the atoms of $\mathcal D_n$ once $n$ is
+large. Indeed the clopen level sets of a finite locally constant
+map are separated by positive distances when there is more than
+one of them.
+
+Write $p_n=p_n(\mathcal F)$. Then $p_n\to0$. Otherwise choose a
+converging subsequence of laws with substantial mass in a
+shrinking atom in a fixed coordinate. Pass also to a limit of
+points of these atoms. Every closed ball of positive radius about
+this point has at least that mass in the limiting marginal by
+the closed-set inequality, a contradiction.
+Likewise the probabilities of two different coordinates occupying
+the same atom tend to zero uniformly. For a fixed pair these
+events are decreasing clopen sets with intersection the diagonal.
+The corresponding probabilities are continuous on $\mathcal F$
+and decrease pointwise to zero, hence uniformly by compactness.
+
+Color the free atoms of $\mathcal D_n$ independently. Let
+$D(\alpha)$ be the resulting discrepancy and put
+$e_B=\sup_{\alpha\in\mathcal F}
+\alpha\{\text{some coordinate lies in }B\}$.
+Each pair of coordinates from independent tuples shares an
+atom with probability at most $p_n$. Lemma~\ref{lem:colour}
+gives
+\[
+     \sup_{\alpha\in\mathcal F}\E D(\alpha)
+        \le e_B+o(1)+\tfrac12 k\sqrt{|H|^k Q^k p_n}.
+\]
+Here the prefix length is fixed while choosing $n$.
+
+Changing the color on one free atom $C$ changes the discrepancy
+for a fixed law by at most
+$c_C=\sum_{a=1}^k(\operatorname{pr}_a)_*\alpha(C)$, since the
+prefix distribution stays fixed. Thus
+$\sum_C c_C^2\le k^2 p_n$. The bounded differences inequality
+\cite{McDiarmid} gives, for $v>0$,
+\[
+       \Prob\{D(\alpha)>\E D(\alpha)+v\}
+                     \le\exp(-2v^2/(k^2 p_n)).
+\]
+For completeness, expose the colors in order. The increments of
+the conditional mean are conditionally centered on intervals of
+length at most $c_C$. For a centered variable $Y$ in an interval
+of length $c$, the second derivative of $\log\E\exp(tY)$ is its
+variance under the tilted law. This is at most $c^2/4$, by
+measuring squared distance to the midpoint. Integrating twice
+and iterating conditional expectations bounds the exponential
+moment of the sum by $\exp(t^2\sum_C c_C^2/8)$. Markov's
+inequality and minimization in $t>0$ give the estimate. If there
+is no variation, the event is empty.
+
+\subpage{One choice for all the prescribed families}
+
+\begin{proof}[Proof of Theorem~\ref{th:uniform}]
+Take a variation $u$-net of the laws of atom tuples. For each
+coloring, the discrepancy is $2$-Lipschitz on these laws. Both
+the actual and the uniformized distributions arise by probability
+kernels on the atom tuples. The probability of failure of the
+preceding upper deviation bound at some center is at most
+\[
+          H_n(\mathcal F,u)\exp(-2v^2/(k^2p_n)).
+\]
+This tends to zero by \eqref{eq:entropy} for every fixed
+$u,v>0$. Thus, with probability tending to one, every law has
+discrepancy at most $e_B+2u+v+o(1)$. The same argument for a
+finite list of families uses a common sufficiently large $n$
+and a union bound.
+
+At stage $r$ of Appendix~\ref{sec:colour} take $\mathcal P_r$
+from the sequence $\mathcal D_n$. Each old clopen part eventually
+contains at least $r+1$ new parts, by the vanishing mesh and
+absence of isolated points. The uniform marginal bounds allow
+the sum of $e_B$ over the first $r$ families to be below
+$2^{-r-2}$ for any union of at most $r$ parts. For every new
+position take $u,v$ small enough, then $n$ large enough, to
+keep the sum of the suprema of the discrepancies below
+$2^{-r-1}$. The adjustments that realize missing symbols can
+be made on atoms of a still finer partition, with total extra
+cost below $2^{-r-1}$ uniformly over these families. This is
+again the uniform marginal bound. All other choices and the
+covering proof apply unchanged.
+
+Each image family is weakly compact. For the uniform oscillatory
+estimate use the proof of Theorem~\ref{th:fourier} with a single
+digit alphabet of size $Q^{k_i}$, replacing the block cost by
+the sum of the uniform joint discrepancies. The bound passes
+to all mixtures by integration. Digit discrepancy passes to
+mixtures by convexity.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:shifts}]
+Use the partitions into fibers of $\tau_n$. The laws for fixed
+$k,m$ and shifts separated in $G_m$ form a compact family when
+nonempty. Indeed the parameter set is clopen in $G^k$, and
+integration of a continuous function of the translated tuple
+depends continuously on the shifts. The marginal bound is
+$1/b_n$. The atom tuple law depends only on the projected
+shifts, so $H_n\le b_n^k$. Hence
+$p_n\log H_n\le k(\log b_n)/b_n\to0$.
+There are countably many pairs $k,m$, and every finite list
+of distinct shifts separates at some quotient. Apply
+Theorem~\ref{th:uniform}.
+\end{proof}
+
+\clearpage
+\section*{Affiliation}
+Einstein Institute of Mathematics and the Rachel and Selim Benin School
+of Computer Science and Engineering, The Hebrew University of Jerusalem,
+Jerusalem, Israel. The research is in partnership with Axia through the
+BRAG Research Partnership.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research
+Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711). It was also supported
+by the Simons Foundation as part of the Collaboration on the Mathematical
+and Scientific Foundations of Deep Learning, by Heights Labs, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19
+and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership.
+Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has
+a management role at Convex Nexus Capital. These entities are included
+in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex using GPT-6 developed the arguments, wrote this draft and
+the programs, and conducted the finite checks in December 2026 as part
+of the author's Math Brain project. The draft awaits human review.
+The checks do not constitute peer review or formal verification.
+The author is responsible for the claims and the decision to distribute
+the preprint.
+
+\begin{thebibliography}{9}\small
+
+\bibitem{Banas}
+P.~Ban\'a\v{s}, \emph{Comeager hereditary families of compact
+sets are big}, \href{https://arxiv.org/abs/2608.13523v2}{arXiv:2608.13523v2}
+(2026).
+
+\bibitem{Bluhm}
+C.~E.~Bluhm, \emph{Liouville numbers, Rajchman measures, and
+small Cantor sets}, Proc. Amer. Math. Soc. \textbf{128} (2000),
+2637--2640. \href{https://doi.org/10.1090/S0002-9939-00-05276-X}{DOI}.
+
+\bibitem{MZ}
+\'E.~Matheron and M.~Zelen\'y,
+\emph{Rudin-like sets and hereditary families of compact sets},
+Fund. Math. \textbf{185} (2005), 97--116.
+\href{https://doi.org/10.4064/fm185-2-1}{DOI}.
+
+\bibitem{Survey}
+\'E.~Matheron and M.~Zelen\'y,
+\emph{Descriptive set theory of families of small sets},
+Bull. Symbolic Logic \textbf{13} (2007), 482--537.
+\href{https://doi.org/10.2178/bsl/1203350880}{DOI}.
+
+\bibitem{McDiarmid}
+C.~McDiarmid, \emph{On the method of bounded differences},
+in Surveys in Combinatorics, 1989, London Math. Soc. Lecture
+Note Ser. \textbf{141}, Cambridge University Press, 1989, 148--188.
+\href{https://doi.org/10.1017/CBO9781107359949.008}{DOI}.
+
+\bibitem{Mycielski}
+J.~Mycielski, \emph{Independent sets in topological algebras},
+Fund. Math. \textbf{55} (1964), 139--147.
+\href{https://doi.org/10.4064/fm-55-2-139-147}{DOI}.
+
+\bibitem{Rudin}
+W.~Rudin, \emph{Fourier--Stieltjes transforms of measures on
+independent sets}, Bull. Amer. Math. Soc. \textbf{66} (1960),
+199--203. \href{https://doi.org/10.1090/S0002-9904-1960-10433-8}{DOI}.
+\end{thebibliography}
+\end{document}

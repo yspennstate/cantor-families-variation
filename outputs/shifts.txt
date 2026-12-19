@@ -1,0 +1,19 @@
+N 4 r 1 colorings 16 pairs 48 direct 48
+  minimum peak 1/4 attained 8 mean peak 13/32
+  histogram 1/4=8 1/2=6 3/4=2
+N 4 r 2 colorings 16 pairs 48 direct 48
+  minimum peak 1/2 attained 4 mean peak 5/8
+  histogram 1/2=4 5/8=8 3/4=4
+N 8 r 1 colorings 256 pairs 1792 direct 1792
+  minimum peak 1/4 attained 160 mean peak 165/512
+  histogram 1/4=160 3/8=48 1/2=46 3/4=2
+N 8 r 2 colorings 256 pairs 1792 direct 1792
+  minimum peak 3/8 attained 160 mean peak 7/16
+  histogram 3/8=160 1/2=68 5/8=24 3/4=4
+N 16 r 1 colorings 65536 pairs 983040 direct 16125
+  minimum peak 1/8 attained 12928 mean peak 32265/131072
+  histogram 1/8=12928 3/16=6400 1/4=32064 5/16=3648 3/8=8416 7/16=896 1/2=910 9/16=224 5/8=48 3/4=2
+N 16 r 2 colorings 65536 pairs 983040 direct 16125
+  minimum peak 1/8 attained 256 mean peak 1295/4096
+  histogram 1/8=256 1/4=28416 5/16=13312 3/8=18304 7/16=1856 1/2=2756 9/16=448 5/8=184 3/4=4
+totals 131616 1969760 35930

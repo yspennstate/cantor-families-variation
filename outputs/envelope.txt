@@ -1,0 +1,3 @@
+grid points 356 envelope values 3204
+overlap tests 1638 ordered variation comparisons 306432
+mixture checks 12869 strict inequalities 11419

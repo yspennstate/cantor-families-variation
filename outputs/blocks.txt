@@ -1,0 +1,3 @@
+one-law block tests 720 nonzero equalities 360
+two-law block tests 86400 equalities 0
+mixture and Lipschitz comparisons 43200

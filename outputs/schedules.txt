@@ -1,0 +1,8 @@
+admissible local transitions 1730
+obstructions with three labels for this rule 6
+rounds, intervals, indexed witnesses 4944 89202 411504
+parents 4 arity 2 labels 4 all assignments 256 used 16 maximal prescriptions 96 checks 112
+parents 5 arity 2 labels 5 all assignments 3125 used 34 maximal prescriptions 250 checks 275
+parents 6 arity 3 labels 4 all assignments 4096 used 64 maximal prescriptions 1280 checks 1544
+parents 8 arity 2 labels 4 all assignments 65536 used 46 maximal prescriptions 448 checks 480
+parents 8 arity 3 labels 4 all assignments 65536 used 255 maximal prescriptions 3584 checks 4064
