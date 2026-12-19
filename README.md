@@ -1,6 +1,6 @@
 # Continuity in variation and Cantor families of measures
 
-**Yitzchak Shmalo** · December 2026 · AI-assisted preprint awaiting human review
+**Yitzchak Shmalo** · December 2026
 
 [Read the paper](cantor.pdf) · [TeX source](cantor.tex) · [Proof audit](AUDIT.md) · [Reproduction instructions](#reproduce-the-finite-checks)
 
@@ -35,7 +35,7 @@ The checker reads [SHA256SUMS](SHA256SUMS), then compares each program's output 
 | [colouring.py](colouring.py) | The second moment for dependent tuples, including prescribed colors | [Output](outputs/colouring.txt) |
 | [shifts.py](shifts.py) | Every binary coloring and nonzero translation for groups of orders 4, 8 and 16 | [Output](outputs/shifts.txt) |
 
-To rebuild the paper, copy the TeX file into a clean directory and run `pdflatex -no-shell-escape -halt-on-error cantor.tex` three times. The figures are drawn in TeX. The distribution copy used the UTC build epoch 1797638400. The PDF bytes can vary with the TeX distribution.
+To rebuild the paper, copy the TeX file into a clean directory and run `pdflatex -no-shell-escape -halt-on-error cantor.tex` three times. The figures are drawn in TeX. The distribution copy used the UTC build epoch 1797656400. The PDF bytes can vary with the TeX distribution.
 
 ## Status
 
