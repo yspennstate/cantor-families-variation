@@ -1,5 +1,7 @@
 # Continuity in variation and Cantor families of measures
 
+Zenodo: [10.5281/zenodo.25479838](https://doi.org/10.5281/zenodo.25479838)
+
 [Read the paper](cantor.pdf) · [LaTeX source](cantor.tex) · [Reproduce the finite checks](#reproduce-the-finite-checks)
 
 [Second edition, 19 December 2026](editions/v2/cantor.pdf) · [its source](editions/v2/cantor.tex) · [about this edition](editions/v2/README.md)
