@@ -4,6 +4,8 @@
 
 [Second edition, 19 December 2026](editions/v2/cantor.pdf) · [its source](editions/v2/cantor.tex) · [about this edition](editions/v2/README.md)
 
+[Third edition, 21 December 2026](editions/v3/cantor.pdf) · [its source](editions/v3/cantor.tex) · [about this edition](editions/v3/README.md)
+
 Can a selection theorem for families of compact sets work with continuity
 in total variation? Matheron and Zelený raised this
 [question](https://www.impan.pl/shop/en/publication/transaction/download/product/88816#page=14)

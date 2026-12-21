@@ -1,0 +1,1238 @@
+{
+  "labels": {
+    "nt:cf1007": [
+      "A.2",
+      "18",
+      "section*.94"
+    ],
+    "nt:cf1008": [
+      "A.2",
+      "18",
+      "section*.95"
+    ],
+    "nt:cf101": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "nt:cf1013": [
+      "A.2",
+      "18",
+      "section*.96"
+    ],
+    "nt:cf1022": [
+      "A.2",
+      "18",
+      "section*.97"
+    ],
+    "nt:cf1024": [
+      "A.2",
+      "18",
+      "section*.98"
+    ],
+    "nt:cf1025": [
+      "A.2",
+      "18",
+      "section*.99"
+    ],
+    "nt:cf103": [
+      "1",
+      "1",
+      "section*.5"
+    ],
+    "nt:cf1031": [
+      "A.2",
+      "18",
+      "section*.100"
+    ],
+    "nt:cf1033": [
+      "A.2",
+      "18",
+      "section*.101"
+    ],
+    "nt:cf1056": [
+      "B",
+      "19",
+      "section*.102"
+    ],
+    "nt:cf1058": [
+      "B",
+      "19",
+      "section*.103"
+    ],
+    "nt:cf1069": [
+      "B",
+      "19",
+      "section*.104"
+    ],
+    "nt:cf107": [
+      "1",
+      "1",
+      "section*.6"
+    ],
+    "nt:cf1070": [
+      "B",
+      "19",
+      "section*.105"
+    ],
+    "nt:cf1071": [
+      "B",
+      "19",
+      "section*.106"
+    ],
+    "nt:cf1079": [
+      "B",
+      "19",
+      "section*.107"
+    ],
+    "nt:cf108": [
+      "1",
+      "1",
+      "section*.7"
+    ],
+    "nt:cf1083": [
+      "B",
+      "19",
+      "section*.108"
+    ],
+    "nt:cf1093": [
+      "B.1",
+      "19",
+      "section*.109"
+    ],
+    "nt:cf1100": [
+      "B",
+      "19",
+      "section*.110"
+    ],
+    "nt:cf1101": [
+      "B",
+      "19",
+      "section*.111"
+    ],
+    "nt:cf1102": [
+      "B",
+      "19",
+      "section*.112"
+    ],
+    "nt:cf1110": [
+      "B",
+      "19",
+      "section*.113"
+    ],
+    "nt:cf1135": [
+      "C",
+      "20",
+      "section*.114"
+    ],
+    "nt:cf1143": [
+      "C.1",
+      "20",
+      "section*.115"
+    ],
+    "nt:cf115": [
+      "1",
+      "1",
+      "section*.8"
+    ],
+    "nt:cf1161": [
+      "C",
+      "20",
+      "section*.116"
+    ],
+    "nt:cf1169": [
+      "C",
+      "20",
+      "section*.117"
+    ],
+    "nt:cf1182": [
+      "C.1",
+      "21",
+      "section*.118"
+    ],
+    "nt:cf1224": [
+      "C.1",
+      "21",
+      "section*.119"
+    ],
+    "nt:cf1229": [
+      "D",
+      "22",
+      "section*.120"
+    ],
+    "nt:cf1231": [
+      "D",
+      "22",
+      "section*.121"
+    ],
+    "nt:cf1239": [
+      "D",
+      "22",
+      "section*.122"
+    ],
+    "nt:cf1244": [
+      "D",
+      "22",
+      "section*.123"
+    ],
+    "nt:cf1254": [
+      "D",
+      "22",
+      "section*.124"
+    ],
+    "nt:cf126": [
+      "1.1",
+      "2",
+      "section*.9"
+    ],
+    "nt:cf1269": [
+      "D",
+      "22",
+      "section*.125"
+    ],
+    "nt:cf127": [
+      "1.1",
+      "2",
+      "section*.10"
+    ],
+    "nt:cf128": [
+      "1.1",
+      "2",
+      "section*.11"
+    ],
+    "nt:cf1282": [
+      "E",
+      "23",
+      "section*.126"
+    ],
+    "nt:cf1286": [
+      "E",
+      "23",
+      "section*.127"
+    ],
+    "nt:cf1288": [
+      "E",
+      "23",
+      "section*.128"
+    ],
+    "nt:cf1307": [
+      "E",
+      "23",
+      "section*.129"
+    ],
+    "nt:cf1325": [
+      "E.1",
+      "24",
+      "section*.130"
+    ],
+    "nt:cf1329": [
+      "E.1",
+      "24",
+      "section*.131"
+    ],
+    "nt:cf1375": [
+      "E.2",
+      "25",
+      "section*.132"
+    ],
+    "nt:cf1390": [
+      "E.2",
+      "25",
+      "section*.133"
+    ],
+    "nt:cf1413": [
+      "E.3",
+      "26",
+      "section*.134"
+    ],
+    "nt:cf1425": [
+      "E.3",
+      "26",
+      "section*.135"
+    ],
+    "nt:cf1461": [
+      "F",
+      "27",
+      "section*.136"
+    ],
+    "nt:cf1463": [
+      "F",
+      "27",
+      "section*.137"
+    ],
+    "nt:cf1467": [
+      "F",
+      "27",
+      "section*.138"
+    ],
+    "nt:cf1480": [
+      "F",
+      "27",
+      "section*.139"
+    ],
+    "nt:cf1483": [
+      "F",
+      "27",
+      "section*.140"
+    ],
+    "nt:cf1525": [
+      "G",
+      "28",
+      "section*.141"
+    ],
+    "nt:cf1537": [
+      "G",
+      "28",
+      "section*.142"
+    ],
+    "nt:cf1558": [
+      "H",
+      "29",
+      "section*.143"
+    ],
+    "nt:cf1585": [
+      "H",
+      "29",
+      "section*.144"
+    ],
+    "nt:cf1587": [
+      "H",
+      "29",
+      "section*.145"
+    ],
+    "nt:cf1591": [
+      "H",
+      "29",
+      "section*.146"
+    ],
+    "nt:cf1594": [
+      "H",
+      "29",
+      "section*.147"
+    ],
+    "nt:cf1609": [
+      "H.1",
+      "30",
+      "section*.148"
+    ],
+    "nt:cf1611": [
+      "H.1",
+      "30",
+      "section*.149"
+    ],
+    "nt:cf1616": [
+      "H.1",
+      "30",
+      "section*.150"
+    ],
+    "nt:cf1617": [
+      "H.1",
+      "30",
+      "section*.151"
+    ],
+    "nt:cf1627": [
+      "H.1",
+      "30",
+      "section*.152"
+    ],
+    "nt:cf1639": [
+      "H.1",
+      "30",
+      "section*.153"
+    ],
+    "nt:cf1663": [
+      "I",
+      "31",
+      "section*.154"
+    ],
+    "nt:cf1666": [
+      "I",
+      "31",
+      "section*.155"
+    ],
+    "nt:cf1694": [
+      "I",
+      "31",
+      "section*.156"
+    ],
+    "nt:cf1710": [
+      "J",
+      "32",
+      "section*.157"
+    ],
+    "nt:cf1711": [
+      "J",
+      "32",
+      "section*.158"
+    ],
+    "nt:cf1716": [
+      "J",
+      "32",
+      "section*.159"
+    ],
+    "nt:cf1717": [
+      "J",
+      "32",
+      "section*.160"
+    ],
+    "nt:cf1718": [
+      "J",
+      "32",
+      "section*.161"
+    ],
+    "nt:cf1720": [
+      "J",
+      "32",
+      "section*.162"
+    ],
+    "nt:cf1726": [
+      "J.1",
+      "32",
+      "section*.163"
+    ],
+    "nt:cf1762": [
+      "J.1",
+      "33",
+      "section*.164"
+    ],
+    "nt:cf1766": [
+      "J.1",
+      "33",
+      "section*.165"
+    ],
+    "nt:cf1775": [
+      "J.1",
+      "33",
+      "section*.166"
+    ],
+    "nt:cf178": [
+      "2",
+      "3",
+      "section*.12"
+    ],
+    "nt:cf179": [
+      "2",
+      "3",
+      "section*.13"
+    ],
+    "nt:cf1791": [
+      "J.1",
+      "33",
+      "section*.167"
+    ],
+    "nt:cf180": [
+      "2",
+      "3",
+      "section*.14"
+    ],
+    "nt:cf1807": [
+      "J.2",
+      "34",
+      "section*.168"
+    ],
+    "nt:cf181": [
+      "2",
+      "3",
+      "section*.15"
+    ],
+    "nt:cf184": [
+      "2",
+      "3",
+      "section*.16"
+    ],
+    "nt:cf186": [
+      "2",
+      "3",
+      "section*.17"
+    ],
+    "nt:cf1885": [
+      "K",
+      "35",
+      "section*.169"
+    ],
+    "nt:cf1897": [
+      "K",
+      "35",
+      "section*.170"
+    ],
+    "nt:cf1898": [
+      "K",
+      "35",
+      "section*.171"
+    ],
+    "nt:cf190": [
+      "2",
+      "3",
+      "section*.18"
+    ],
+    "nt:cf1902": [
+      "K",
+      "35",
+      "section*.172"
+    ],
+    "nt:cf192": [
+      "2",
+      "3",
+      "section*.19"
+    ],
+    "nt:cf194": [
+      "2",
+      "3",
+      "section*.20"
+    ],
+    "nt:cf200": [
+      "2",
+      "3",
+      "section*.21"
+    ],
+    "nt:cf205": [
+      "2.1",
+      "3",
+      "section*.22"
+    ],
+    "nt:cf208": [
+      "2.1",
+      "3",
+      "section*.23"
+    ],
+    "nt:cf209": [
+      "2.1",
+      "3",
+      "section*.24"
+    ],
+    "nt:cf210": [
+      "2.1",
+      "3",
+      "section*.25"
+    ],
+    "nt:cf213": [
+      "2",
+      "3",
+      "section*.26"
+    ],
+    "nt:cf215": [
+      "3",
+      "3",
+      "section*.27"
+    ],
+    "nt:cf219": [
+      "4",
+      "3",
+      "section*.28"
+    ],
+    "nt:cf221": [
+      "4",
+      "3",
+      "section*.29"
+    ],
+    "nt:cf229": [
+      "2.1",
+      "4",
+      "section*.30"
+    ],
+    "nt:cf230": [
+      "2.1",
+      "4",
+      "section*.31"
+    ],
+    "nt:cf233": [
+      "2.1",
+      "4",
+      "section*.32"
+    ],
+    "nt:cf256": [
+      "2.1",
+      "4",
+      "section*.33"
+    ],
+    "nt:cf284": [
+      "3",
+      "5",
+      "section*.34"
+    ],
+    "nt:cf285": [
+      "3",
+      "5",
+      "section*.35"
+    ],
+    "nt:cf286": [
+      "3",
+      "5",
+      "section*.36"
+    ],
+    "nt:cf290": [
+      "3",
+      "5",
+      "section*.37"
+    ],
+    "nt:cf301": [
+      "3",
+      "5",
+      "section*.38"
+    ],
+    "nt:cf302": [
+      "3",
+      "5",
+      "section*.39"
+    ],
+    "nt:cf312": [
+      "3.1",
+      "5",
+      "section*.40"
+    ],
+    "nt:cf341": [
+      "3",
+      "5",
+      "section*.41"
+    ],
+    "nt:cf358": [
+      "4",
+      "6",
+      "section*.42"
+    ],
+    "nt:cf360": [
+      "4",
+      "6",
+      "section*.43"
+    ],
+    "nt:cf365": [
+      "4",
+      "6",
+      "section*.44"
+    ],
+    "nt:cf368": [
+      "4.1",
+      "6",
+      "section*.45"
+    ],
+    "nt:cf370": [
+      "4.1",
+      "6",
+      "section*.46"
+    ],
+    "nt:cf384": [
+      "4",
+      "6",
+      "section*.47"
+    ],
+    "nt:cf388": [
+      "4",
+      "6",
+      "section*.48"
+    ],
+    "nt:cf389": [
+      "4",
+      "6",
+      "section*.49"
+    ],
+    "nt:cf394": [
+      "4.2",
+      "6",
+      "section*.50"
+    ],
+    "nt:cf400": [
+      "2",
+      "6",
+      "section*.51"
+    ],
+    "nt:cf409": [
+      "4.1",
+      "7",
+      "section*.52"
+    ],
+    "nt:cf417": [
+      "4.1",
+      "7",
+      "section*.53"
+    ],
+    "nt:cf418": [
+      "4.1",
+      "7",
+      "section*.54"
+    ],
+    "nt:cf448": [
+      "4.1",
+      "7",
+      "section*.55"
+    ],
+    "nt:cf460": [
+      "5",
+      "8",
+      "section*.56"
+    ],
+    "nt:cf463": [
+      "5",
+      "8",
+      "section*.57"
+    ],
+    "nt:cf467": [
+      "5",
+      "8",
+      "section*.58"
+    ],
+    "nt:cf481": [
+      "5.1",
+      "8",
+      "section*.59"
+    ],
+    "nt:cf485": [
+      "5.1",
+      "8",
+      "section*.60"
+    ],
+    "nt:cf489": [
+      "5.1",
+      "8",
+      "section*.61"
+    ],
+    "nt:cf514": [
+      "6",
+      "9",
+      "section*.62"
+    ],
+    "nt:cf519": [
+      "6.1",
+      "9",
+      "section*.63"
+    ],
+    "nt:cf522": [
+      "6.1",
+      "9",
+      "section*.64"
+    ],
+    "nt:cf525": [
+      "6.1",
+      "9",
+      "section*.65"
+    ],
+    "nt:cf536": [
+      "6",
+      "9",
+      "section*.66"
+    ],
+    "nt:cf561": [
+      "6.1",
+      "10",
+      "section*.67"
+    ],
+    "nt:cf563": [
+      "6.1",
+      "10",
+      "section*.68"
+    ],
+    "nt:cf566": [
+      "6.1",
+      "10",
+      "section*.69"
+    ],
+    "nt:cf571": [
+      "6.2",
+      "10",
+      "section*.70"
+    ],
+    "nt:cf575": [
+      "6.2",
+      "10",
+      "section*.71"
+    ],
+    "nt:cf599": [
+      "6.1",
+      "10",
+      "section*.72"
+    ],
+    "nt:cf612": [
+      "6.2",
+      "11",
+      "section*.73"
+    ],
+    "nt:cf614": [
+      "6.2",
+      "11",
+      "section*.74"
+    ],
+    "nt:cf616": [
+      "6.2",
+      "11",
+      "section*.75"
+    ],
+    "nt:cf623": [
+      "6.3",
+      "11",
+      "section*.76"
+    ],
+    "nt:cf666": [
+      "7",
+      "12",
+      "section*.77"
+    ],
+    "nt:cf715": [
+      "7.1",
+      "13",
+      "section*.78"
+    ],
+    "nt:cf717": [
+      "7.1",
+      "13",
+      "section*.79"
+    ],
+    "nt:cf719": [
+      "7.1",
+      "13",
+      "section*.80"
+    ],
+    "nt:cf762": [
+      "7.2",
+      "14",
+      "section*.81"
+    ],
+    "nt:cf763": [
+      "7.2",
+      "14",
+      "section*.82"
+    ],
+    "nt:cf767": [
+      "7.2",
+      "14",
+      "section*.83"
+    ],
+    "nt:cf769": [
+      "7.2",
+      "14",
+      "section*.84"
+    ],
+    "nt:cf770": [
+      "7.2",
+      "14",
+      "section*.85"
+    ],
+    "nt:cf841": [
+      "8",
+      "15",
+      "section*.86"
+    ],
+    "nt:cf870": [
+      "A.1",
+      "16",
+      "section*.87"
+    ],
+    "nt:cf886": [
+      "A",
+      "16",
+      "section*.88"
+    ],
+    "nt:cf896": [
+      "A",
+      "16",
+      "section*.89"
+    ],
+    "nt:cf917": [
+      "A.2",
+      "16",
+      "section*.90"
+    ],
+    "nt:cf94": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "nt:cf95": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "nt:cf97": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "nt:cf977": [
+      "A.1",
+      "17",
+      "section*.91"
+    ],
+    "nt:cf979": [
+      "A.1",
+      "17",
+      "section*.92"
+    ],
+    "nt:cf981": [
+      "A.1",
+      "17",
+      "section*.93"
+    ],
+    "sec:algebraicproof": [
+      "I",
+      "31",
+      "appendix.I"
+    ],
+    "sec:band": [
+      "B",
+      "19",
+      "appendix.B"
+    ],
+    "sec:block": [
+      "H",
+      "29",
+      "appendix.H"
+    ],
+    "sec:category": [
+      "F",
+      "27",
+      "appendix.F"
+    ],
+    "sec:colour": [
+      "J",
+      "32",
+      "appendix.J"
+    ],
+    "sec:costs": [
+      "E.2",
+      "25",
+      "subsection.E.2"
+    ],
+    "sec:cubeproof": [
+      "G",
+      "28",
+      "appendix.G"
+    ],
+    "sec:digits": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:entropy": [
+      "6.1",
+      "10",
+      "subsection.6.1"
+    ],
+    "sec:env": [
+      "A",
+      "16",
+      "appendix.A"
+    ],
+    "sec:envkeeps": [
+      "A.1",
+      "17",
+      "subsection.A.1"
+    ],
+    "sec:exhaust": [
+      "A.2",
+      "18",
+      "subsection.A.2"
+    ],
+    "sec:field": [
+      "5",
+      "8",
+      "section.5"
+    ],
+    "sec:finite": [
+      "7",
+      "12",
+      "section.7"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:joints": [
+      "6",
+      "9",
+      "section.6"
+    ],
+    "sec:lastfirst": [
+      "E.1",
+      "24",
+      "subsection.E.1"
+    ],
+    "sec:linearize": [
+      "H.1",
+      "30",
+      "subsection.H.1"
+    ],
+    "sec:measures": [
+      "E.3",
+      "26",
+      "subsection.E.3"
+    ],
+    "sec:mixjoin": [
+      "4.1",
+      "7",
+      "subsection.4.1"
+    ],
+    "sec:moves": [
+      "C",
+      "20",
+      "appendix.C"
+    ],
+    "sec:open": [
+      "8",
+      "15",
+      "section.8"
+    ],
+    "sec:opencells": [
+      "C.1",
+      "21",
+      "subsection.C.1"
+    ],
+    "sec:phase": [
+      "4",
+      "6",
+      "section.4"
+    ],
+    "sec:prefixes": [
+      "J.2",
+      "34",
+      "subsection.J.2"
+    ],
+    "sec:profinite": [
+      "6.2",
+      "11",
+      "subsection.6.2"
+    ],
+    "sec:reservedomain": [
+      "J.1",
+      "33",
+      "subsection.J.1"
+    ],
+    "sec:rounds": [
+      "D",
+      "22",
+      "appendix.D"
+    ],
+    "sec:schedule": [
+      "7.1",
+      "13",
+      "subsection.7.1"
+    ],
+    "sec:selection": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:shifttest": [
+      "7.2",
+      "14",
+      "subsection.7.2"
+    ],
+    "sec:uniformproof": [
+      "K",
+      "35",
+      "appendix.K"
+    ],
+    "sec:whymix": [
+      "2.1",
+      "4",
+      "subsection.2.1"
+    ],
+    "sec:witness": [
+      "E",
+      "23",
+      "appendix.E"
+    ]
+  },
+  "pdf": "03eb51b271805aaf8ea1bbd6a093c7a15b7f249c83451591ac3d686f1c23df1e",
+  "review": {
+    "items": {
+      "64:y@sec:algebraicproof": {
+        "reason": "Here y is a point of E fixed inside one proof; it is a local variable and not notation used elsewhere.",
+        "row": 0
+      },
+      "70:G_\\delta": {
+        "reason": "G_delta denotes a countable intersection of open sets, the standard notation of descriptive set theory.",
+        "row": 0
+      },
+      "70:J_{s+1}": {
+        "reason": "An indexed instance of a symbol already listed in the table, with the index written in the formula itself.",
+        "row": 0
+      },
+      "70:K^l": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:L^1": {
+        "reason": "L^1 of a measure is the standard space of integrable functions.",
+        "row": 0
+      },
+      "70:O": {
+        "reason": "Big O is the standard Landau notation for an upper bound up to a constant.",
+        "row": 0
+      },
+      "70:O_1": {
+        "reason": "A local open set or point named inside one display of a single proof and not used outside it.",
+        "row": 0
+      },
+      "70:O_j": {
+        "reason": "A local open set or point named inside one display of a single proof and not used outside it.",
+        "row": 0
+      },
+      "70:O_l": {
+        "reason": "A local open set or point named inside one display of a single proof and not used outside it.",
+        "row": 0
+      },
+      "70:Q^k": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:S_{s+1}": {
+        "reason": "An indexed instance of a symbol already listed in the table, with the index written in the formula itself.",
+        "row": 0
+      },
+      "70:U^k": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:V_i": {
+        "reason": "A local open set or point named inside one display of a single proof and not used outside it.",
+        "row": 0
+      },
+      "70:W_i": {
+        "reason": "A local open set or point named inside one display of a single proof and not used outside it.",
+        "row": 0
+      },
+      "70:X^k": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:\\E": {
+        "reason": "The expectation of a random variable, standard probability notation used in the deviation bound.",
+        "row": 0
+      },
+      "70:\\N": {
+        "reason": "The set of natural numbers, written with the standard blackboard symbol defined in the preamble.",
+        "row": 0
+      },
+      "70:\\Prob": {
+        "reason": "The probability of an event, standard notation used in the McDiarmid inequality.",
+        "row": 0
+      },
+      "70:\\Z": {
+        "reason": "The ring of integers, written with the standard blackboard symbol, here inside Z modulo N.",
+        "row": 0
+      },
+      "70:\\delta_0": {
+        "reason": "An indexed instance of a symbol already listed in the table, with the index written in the formula itself.",
+        "row": 0
+      },
+      "70:\\delta_{r+1}": {
+        "reason": "An indexed instance of a symbol already listed in the table, with the index written in the formula itself.",
+        "row": 0
+      },
+      "70:\\delta_{x_i}": {
+        "reason": "An indexed instance of a symbol already listed in the table, with the index written in the formula itself.",
+        "row": 0
+      },
+      "70:\\lambda_P": {
+        "reason": "A cell P carries a positive mass w with distribution w times lambda_P, so lambda_P is the probability that comes with the cell.",
+        "row": 147
+      },
+      "70:\\mathcalV_{s+1}": {
+        "reason": "An indexed instance of a symbol already listed in the table, with the index written in the formula itself.",
+        "row": 0
+      },
+      "70:\\nu_j": {
+        "reason": "An indexed instance of a symbol already listed in the table, with the index written in the formula itself.",
+        "row": 0
+      },
+      "70:c_C^2": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:g^{\\timesk_i}": {
+        "reason": "An indexed instance of a symbol already listed in the table, with the index written in the formula itself.",
+        "row": 0
+      },
+      "70:i": {
+        "reason": "The imaginary unit in the exponential e(s), and elsewhere an ordinary running index.",
+        "row": 0
+      },
+      "70:k^2": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:o": {
+        "reason": "Little o is the standard Landau notation for a quantity tending to zero.",
+        "row": 0
+      },
+      "70:q^j": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:q^n": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:q^{-L}": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:q^{-b}": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:q^{-h}": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:q^{-j}": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:q^{-n}": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:q^{dn}": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:s^k": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:target-row-119@nt:cf977": {
+        "reason": "The example at the anchor writes nu_i as a mixture of the unit point masses at x_i and at i+2.",
+        "row": 119
+      },
+      "70:target-row-134@nt:cf1058": {
+        "reason": "The display at the anchor defines d_w as a supremum over functions with sup norm and Lip_d constant at most one.",
+        "row": 134
+      },
+      "70:target-row-145@nt:cf1110": {
+        "reason": "The display at the anchor takes the closure of the open set V_{s+1} and places it inside V_s.",
+        "row": 145
+      },
+      "70:target-row-171@nt:cf1461": {
+        "reason": "The display at the anchor defines the basic Vietoris open set O from the open sets V_1 to V_h.",
+        "row": 171
+      },
+      "70:target-row-187@nt:cf1627": {
+        "reason": "The display at the anchor bounds the coupling error with the constant C_1; the linearization bound with C_2 follows on the same page.",
+        "row": 187
+      },
+      "70:target-row-209@nt:cf1902": {
+        "reason": "The proof at the anchor takes a variation u-net of the laws and applies the McDiarmid bound with deviation v.",
+        "row": 209
+      },
+      "70:target-row-37@nt:cf256": {
+        "reason": "Figure 1 at the anchor draws the binary tree whose level n is labelled by the first n digits of the parameter.",
+        "row": 37
+      },
+      "70:target-row-79@nt:cf519": {
+        "reason": "The anchor sentence takes alpha_i as a probability on Z to the power k_i, which fixes the arity k_i.",
+        "row": 79
+      },
+      "70:v^2": {
+        "reason": "An ordinary power or Cartesian power of a symbol already listed in the table; the exponent is plain arithmetic.",
+        "row": 0
+      },
+      "70:x_1": {
+        "reason": "A local open set or point named inside one display of a single proof and not used outside it.",
+        "row": 0
+      }
+    },
+    "source": "3b23e98abb39927f1915515de24b9fb1d69e7231eac27d30d78d63d08a5587bb"
+  },
+  "source": "3b23e98abb39927f1915515de24b9fb1d69e7231eac27d30d78d63d08a5587bb",
+  "version": "1.0"
+}
