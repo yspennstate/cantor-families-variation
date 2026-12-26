@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parent
 
 def required_files():
     docs = {"README.md", "AUDIT.md", "cantor.tex", "cantor.pdf", "verify.py"}
-    return docs | {p+".py" for p in PROGRAMS} | {
+    editions = {f"editions/{v}/{name}" for v in ("v2", "v3")
+                for name in ("README.md", "cantor.tex", "cantor.pdf", "cantor.notation.json")}
+    return docs | editions | {p+".py" for p in PROGRAMS} | {
         "outputs/"+p+".txt" for p in PROGRAMS
     }
 

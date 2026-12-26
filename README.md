@@ -2,11 +2,7 @@
 
 Zenodo: [10.5281/zenodo.25479838](https://doi.org/10.5281/zenodo.25479838)
 
-[Read the paper](cantor.pdf) · [LaTeX source](cantor.tex) · [Reproduce the finite checks](#reproduce-the-finite-checks)
-
-[Second edition, 19 December 2026](editions/v2/cantor.pdf) · [its source](editions/v2/cantor.tex) · [about this edition](editions/v2/README.md)
-
-[Third edition, 21 December 2026](editions/v3/cantor.pdf) · [its source](editions/v3/cantor.tex) · [about this edition](editions/v3/README.md)
+[Read the paper](editions/v3/cantor.pdf) · [LaTeX source](editions/v3/cantor.tex) · [Reproduce the finite checks](#reproduce-the-finite-checks)
 
 Can a selection theorem for families of compact sets work with continuity
 in total variation? Matheron and Zelený raised this
@@ -17,7 +13,7 @@ Theorem 1.1 gives an affirmative answer. When the coordinates of the
 reduction are weakly continuous, norm continuity is needed only at points
 outside the class being reduced. The proof constructs Lipschitz tests by
 taking an infimum. These tests can lose weak continuity. On a countable
-union of compact sets, Proposition B.3 gives a construction that keeps it.
+union of compact sets, Proposition A.3 gives a construction that keeps it.
 
 ## From one measure to a family
 
@@ -33,7 +29,7 @@ every sufficiently late index.
 - A real closed field can have Hausdorff dimension zero while containing the supports of an entire family of measures with Fourier decay. Each nonempty relatively open part of every support can have full lower box dimension. The paper gives a uniform oscillatory integral bound for products with independently chosen factors.
 - A single embedding of an infinite metrizable profinite group makes the image of every finite list of distinct translates of a Haar point a Rajchman law. Decay is uniform for shifts separated in a fixed quotient. Section 6 shows why one cannot simply drop the separation.
 
-The proofs are in appendices B through L. Appendix A lists the notation.
+The proofs are in appendices A through K. A table of notation closes the paper.
 
 ## Reproduce the finite checks
 
@@ -55,4 +51,4 @@ The checker reads [SHA256SUMS](SHA256SUMS), then compares each program's output 
 | [colouring.py](colouring.py) | The second moment for dependent tuples, including prescribed colors | [Output](outputs/colouring.txt) |
 | [shifts.py](shifts.py) | Every binary coloring and nonzero translation for groups of orders 4, 8 and 16 | [Output](outputs/shifts.txt) |
 
-To rebuild the paper, copy the TeX file into a clean directory and run `pdflatex -no-shell-escape -halt-on-error cantor.tex` three times. The figures are drawn in TeX. The distribution copy used the UTC build epoch 1797656400. The PDF bytes can vary with the TeX distribution.
+To rebuild the paper, copy `editions/v3/cantor.tex` into a clean directory and run `pdflatex -no-shell-escape -halt-on-error cantor.tex` three times. The figures are drawn in TeX. The distribution copy used the UTC build epoch 1797656400. The PDF bytes can vary with the TeX distribution.
